@@ -11,6 +11,9 @@ class CodeArtifact(Artifact):
     implementation_code: str
     test_code: str
     iteration: int = Field(ge=1, le=4)
+    generated_test_code: str = ""
+    test_source: Literal["generated", "reference"] = "generated"
+
 class QAReport(Artifact):
     tests_passed: bool
     total_tests: int = Field(ge=0)

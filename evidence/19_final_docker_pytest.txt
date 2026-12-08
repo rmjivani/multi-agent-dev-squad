@@ -1,0 +1,25 @@
+ Container multi-agent-dev-squad-app-run-879ea95cf89a Creating 
+ Container multi-agent-dev-squad-app-run-879ea95cf89a Created 
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 13 items
+
+tests/test_orchestration.py::test_clean PASSED                           [  7%]
+tests/test_orchestration.py::test_bound PASSED                           [ 15%]
+tests/test_orchestration.py::test_repair PASSED                          [ 23%]
+tests/test_orchestration.py::test_acceptance_tests_frozen PASSED         [ 30%]
+tests/test_orchestration.py::test_explicit_acceptance_test_modes PASSED  [ 38%]
+tests/test_orchestration.py::test_reference_mode_rejects_unrelated_request PASSED [ 46%]
+tests/test_sandbox.py::test_pass PASSED                                  [ 53%]
+tests/test_sandbox.py::test_failure PASSED                               [ 61%]
+tests/test_sandbox.py::test_timeout PASSED                               [ 69%]
+tests/test_schemas.py::test_roundtrip PASSED                             [ 76%]
+tests/test_schemas.py::test_invalid PASSED                               [ 84%]
+tests/test_schemas.py::test_spec_validation PASSED                       [ 92%]
+tests/test_schemas.py::test_qa_validation PASSED                         [100%]
+
+============================= 13 passed in 14.66s ==============================

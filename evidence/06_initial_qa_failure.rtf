@@ -1,0 +1,80 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2908
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 FFFF.                                                                    [100%]\
+=================================== FAILURES ===================================\
+________________ test_allow_returns_true_and_decrements_tokens _________________\
+\
+    def test_allow_returns_true_and_decrements_tokens():\
+        bucket = TokenBucket(capacity=5, refill_rate=1)\
+        assert bucket.allow() is True\
+        # Consumed 1 token, remaining should be 4\
+        assert bucket._tokens == 4\
+        assert bucket.allow(2) is True\
+>       assert bucket._tokens == 2\
+E       assert 2.000002041000016 == 2\
+E        +  where 2.000002041000016 = <solution.TokenBucket object at 0xffff85daaf50>._tokens\
+\
+test_solution.py:19: AssertionError\
+______________ test_allow_returns_false_when_insufficient_tokens _______________\
+\
+    def test_allow_returns_false_when_insufficient_tokens():\
+        bucket = TokenBucket(capacity=3, refill_rate=1)\
+        assert bucket.allow(3) is True\
+        assert bucket.allow(1) is False\
+>       assert bucket._tokens == 0\
+E       assert 1.958999973794562e-06 == 0\
+E        +  where 1.958999973794562e-06 = <solution.TokenBucket object at 0xffff8610b350>._tokens\
+\
+test_solution.py:25: AssertionError\
+________________ test_refill_over_time_with_deterministic_clock ________________\
+\
+    def test_refill_over_time_with_deterministic_clock():\
+        clock = DeterministicClock()\
+        bucket = TokenBucket(capacity=5, refill_rate=2, clock=clock)\
+        assert bucket.allow(5) is True\
+        assert bucket.allow(1) is False\
+        clock.advance(1)  # 2 tokens should be refilled\
+        assert bucket.allow(2) is True\
+        assert bucket.allow(1) is False\
+        clock.advance(1.5)  # 3 tokens refilled (2 + 3 = 5 max capacity)\
+>       assert bucket.allow(5) is True\
+E       assert False is True\
+E        +  where False = allow(5)\
+E        +    where allow = <solution.TokenBucket object at 0xffff8610aa10>.allow\
+\
+test_solution.py:36: AssertionError\
+______________________ test_thread_safety_and_consistency ______________________\
+\
+    def test_thread_safety_and_consistency():\
+        bucket = TokenBucket(capacity=100, refill_rate=50)\
+        results = []\
+        def worker():\
+            if bucket.allow(1):\
+                results.append(1)\
+    \
+        threads = []\
+        for _ in range(110):\
+            t = threading.Thread(target=worker)\
+            threads.append(t)\
+            t.start()\
+    \
+        for t in threads:\
+            t.join()\
+    \
+        # Only 100 tokens available initially\
+>       assert sum(results) <= 100\
+E       assert 101 <= 100\
+E        +  where 101 = sum([1, 1, 1, 1, 1, 1, ...])\
+\
+test_solution.py:55: AssertionError\
+=========================== short test summary info ============================\
+FAILED test_solution.py::test_allow_returns_true_and_decrements_tokens - asse...\
+FAILED test_solution.py::test_allow_returns_false_when_insufficient_tokens - ...\
+FAILED test_solution.py::test_refill_over_time_with_deterministic_clock - ass...\
+FAILED test_solution.py::test_thread_safety_and_consistency - assert 101 <= 100\
+4 failed, 1 passed in 0.05s}

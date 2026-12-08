@@ -1,0 +1,6 @@
+.env
+.git
+.venv
+.sandbox-work
+evidence
+__pycache__

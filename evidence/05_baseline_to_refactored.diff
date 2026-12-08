@@ -1,0 +1,346 @@
+diff --git a/README.md b/README.md
+index 693d30e..c12c97c 100644
+--- a/README.md
++++ b/README.md
+@@ -20,3 +20,28 @@ Generated code runs in a separate unprivileged container with no network, read-o
+ 
+ ## Audit
+ See ai_prompt_log.md. This is the initial draft, not a verified final submission.
++
++## Updated deployment and verification
++From the repository root, with Docker Desktop running:
++
++```sh
++uv sync
++mkdir -p .sandbox-work
++docker compose build
++uv run pytest -v
++uv run streamlit run src/app.py
++# Alternatively, stop the local UI and run:
++docker compose up app
++# Container regression tests:
++docker compose run --rm app python -m pytest -v
++```
++
++Open http://localhost:8501. The app container uses the Docker socket and a shared temporary directory at the same absolute host/container path. This is a trusted local-development deployment, not a public multi-tenant service. The sandbox receives neither the socket nor API credentials. Docker isolation reduces risk but does not prove security against malicious generated code; test counts are best-effort and generated tests may be incomplete or deceptive. Cleanup can add time beyond the 10-second execution timeout.
++
++| Variable | Purpose |
++|---|---|
++| OPENAI_API_KEY | Secret API credential, required |
++| OPENAI_MODEL | Model identifier, defaults to gpt-4.1-mini |
++| TMPDIR | Shared temporary directory in container deployment |
++
++The first acceptance suite is frozen across repairs. The optional demonstration defect targets TokenBucket.allow(tokens=1), forcing rejection of valid requests. Use the default feature request for this toggle. See ai_prompt_log.md for the audit and baseline evidence.
+diff --git a/ai_prompt_log.md b/ai_prompt_log.md
+index 8d85f5b..1cf14ee 100644
+--- a/ai_prompt_log.md
++++ b/ai_prompt_log.md
+@@ -7,3 +7,62 @@ The initial project files accompanying this log are the generated baseline. Pres
+ 
+ ## Pending human verification and audit
+ Inspect the bug injection mechanism, pytest summary parsing, subprocess output limits, container cleanup, and whether generated tests can be weakened during refinement. Record actual findings and before/after diffs after inspection. No tests or live API runs have yet been verified.
++
++## Baseline verification and correction batch
++Student baseline run: 8 passed in 12.28 seconds on macOS (evidence/03_baseline_pytest.txt).
++- Test integrity: before, `artifact=coder(spec,artifact,qa,iteration)` accepted replacement tests every cycle. After, `acceptance_tests` retains the first test suite and `model_copy` restores it on each cycle. Initial generated tests can still be incomplete.
++- Output: before, `subprocess.run(...capture_output=True...)` buffered all output before slicing. After, a reader drains 4096-byte chunks and retains only the last 12000 bytes. Cleanup exceptions no longer mask the original result.
++- Telemetry: before, counts came from a fixed second-to-last line. After, the last matching summary line is used. Counts remain best-effort text parsing, not trusted proof; physical exit code controls test success.
++- Injection: before, appended RuntimeError caused an import failure. After, TokenBucket.allow always returns False on the first attempt. This demonstration requires the specified TokenBucket interface.
++- Deployment: before, Compose built only the sandbox. After, a separate app image runs Streamlit and invokes the Docker engine. The trusted app has Docker socket access (host-equivalent privilege); generated code does not. Local development only.
++- Tests: added SpecArtifact and QAReport validation and frozen-test regression.
++Final verification pending; compare against `git diff ai-generated-baseline`.
++
++## Integration Audit: Invalid Frozen Acceptance Tests
++
++### Observed failure
++
++The first live Token Bucket run, with bug injection disabled,
++terminated after four iterations. The final generated test
++suite reported four failures and one passing test.
++
++### Root causes
++
++1. Exact floating-point assertions used a real-time clock.
++2. An exhaustion test expected exactly zero tokens despite
++   fractional replenishment.
++3. A deterministic refill test expected five tokens when
++   only three were available after previous consumption.
++4. A concurrency test allowed real-time replenishment while
++   assuming that only the initial token balance was available.
++
++### Before
++
++The Spec Agent requested deterministic acceptance criteria
++without detailed timing and arithmetic constraints.
++
++The Coder Agent generated and preserved acceptance tests
++without explicit deterministic-clock requirements.
++
++### After
++
++Both agents now receive explicit instructions for deterministic
++clock injection, correct token accounting, concurrency testing,
++and floating-point comparisons.
++
++The original acceptance-test freezing mechanism remains intact.
++
++### Limitation
++
++Freezing acceptance tests prevents silent test weakening,
++but it cannot guarantee that the initial generated tests
++are correct. Prompt improvements reduce this risk without
++eliminating it. Invalid acceptance suites require independent
++review rather than arbitrary implementation changes.
++
++### Evidence
++
++- evidence/05_max_cycles_termination.png
++- evidence/06_initial_qa_failure.rtf
++
++Post-correction live verification is pending.
+diff --git a/docker-compose.yml b/docker-compose.yml
+index 76d9291..e5a908e 100644
+--- a/docker-compose.yml
++++ b/docker-compose.yml
+@@ -5,3 +5,15 @@ services:
+     network_mode: none
+     read_only: true
+     command: ["python", "--version"]
++  app:
++    build:
++      context: .
++      dockerfile: Dockerfile.app
++    env_file: .env
++    environment:
++      TMPDIR: ${PWD}/.sandbox-work
++    volumes:
++      - /var/run/docker.sock:/var/run/docker.sock
++      - ${PWD}/.sandbox-work:${PWD}/.sandbox-work
++    ports:
++      - '127.0.0.1:8501:8501'
+diff --git a/src/agents/coder_agent.py b/src/agents/coder_agent.py
+index 2772c7c..939add7 100644
+--- a/src/agents/coder_agent.py
++++ b/src/agents/coder_agent.py
+@@ -1,5 +1,52 @@
+ from .common import ask
+ from src.schemas import CodeArtifact
++
++
+ def code(spec, previous, qa, iteration):
+-    result = ask('You are a Python engineer. Generate solution.py and pytest test_solution.py importing solution. Use standard library only. Preserve acceptance criteria and existing tests; never weaken tests to pass. Repair the latest diagnostic. No network, subprocesses or external files.', {'spec':spec.model_dump(),'previous':previous.model_dump() if previous else None,'qa':qa.model_dump() if qa else None,'iteration':iteration}, CodeArtifact)
+-    return result.model_copy(update={'iteration':iteration})
++    result = ask(
++        """
++        You are a Python implementation engineer.
++
++        Generate solution.py and pytest test_solution.py
++        importing solution. Use the standard library for
++        implementation and pytest for testing.
++
++        On the first iteration:
++        - Generate tests covering the acceptance criteria.
++        - Verify the arithmetic of every expected result.
++        - Use deterministic clocks for time-dependent tests.
++        - Avoid sleep and real-time refill during tests.
++        - Prefer public behavior over private attributes.
++        - Use pytest.approx for fractional comparisons.
++
++        For Token Bucket tests:
++        - Use an injected fake clock in every test.
++        - Keep the clock fixed during concurrent requests.
++        - Track remaining tokens after every successful request.
++        - Example: consume all 5 tokens, advance 1 second
++          at 2 tokens/second, consume 2 tokens, then advance
++          1.5 seconds. Exactly 3 tokens are now available,
++          not 5.
++        - Verify successful allowance and rejection after
++          exhaustion.
++        - Verify refill and maximum burst capacity.
++
++        On repairs:
++        - Change implementation only.
++        - The orchestrator freezes the first acceptance suite.
++        - Never remove or weaken acceptance tests.
++        - Repair the latest QA diagnostic.
++        - Remove any intentionally injected logic override
++          and restore correct algorithmic behavior.
++
++        No network access, subprocesses, or external files.
++        """,
++        {
++            "spec": spec.model_dump(),
++            "previous": previous.model_dump() if previous else None,
++            "qa": qa.model_dump() if qa else None,
++            "iteration": iteration,
++        },
++        CodeArtifact,
++    )
++    return result.model_copy(update={"iteration": iteration})
+diff --git a/src/agents/spec_agent.py b/src/agents/spec_agent.py
+index 4902abf..5914dda 100644
+--- a/src/agents/spec_agent.py
++++ b/src/agents/spec_agent.py
+@@ -1,4 +1,37 @@
+ from .common import ask
+ from src.schemas import SpecArtifact
++
++
+ def specify(request):
+-    return ask('You are a product specification engineer. Define deterministic acceptance criteria, interfaces and edge cases for a Python standard-library algorithm. Do not implement code.', {'request':request}, SpecArtifact)
++    return ask(
++        """
++        You are a product specification engineer.
++
++        Define deterministic acceptance criteria, interfaces,
++        and edge cases for a Python standard-library algorithm.
++        Do not implement code.
++
++        Acceptance criteria must be mathematically consistent,
++        reproducible, and independently verifiable.
++
++        For time-dependent algorithms:
++        - Require an injectable deterministic clock.
++        - Avoid wall-clock timing and sleep-based tests.
++        - Account for every state change before defining
++          expected results.
++
++        For Token Bucket rate limiters:
++        - Start with a full bucket.
++        - Refill according to elapsed time and refill rate.
++        - Cap the balance at bucket capacity.
++        - Subtract tokens only after successful requests.
++        - Freeze the clock during concurrency tests.
++        - Verify refill arithmetic after every consumption.
++        - Prefer testing public behavior over private state.
++
++        Include successful requests, exhaustion, refill,
++        burst capacity, and concurrency acceptance criteria.
++        """,
++        {"request": request},
++        SpecArtifact,
++    )
+diff --git a/src/app.py b/src/app.py
+index 6e4041a..b35bf0e 100644
+--- a/src/app.py
++++ b/src/app.py
+@@ -2,8 +2,8 @@ import streamlit as st
+ from src.orchestrator import execute
+ st.set_page_config(page_title='DevSquad AI',layout='wide')
+ st.title('DevSquad AI')
+-request=st.text_area('Software feature request','Build a thread-safe Token Bucket rate limiter with burst allowance and deterministic clock injection for refill tests.')
+-inject=st.checkbox('Inject first-pass defect')
++request=st.text_area('Software feature request','Build a thread-safe Token Bucket rate limiter with burst allowance and deterministic clock injection for refill tests. Use class TokenBucket and method allow(tokens=1) returning bool. Test successful allowance, exhaustion and refill.')
++inject=st.checkbox('Inject first-pass TokenBucket.allow logic defect')
+ if st.button('Launch development squad'):
+     status=st.empty(); status.info('IN PROGRESS')
+     spec,coder,qa=st.tabs(['Spec Board','Coder Terminal','QA Console'])
+diff --git a/src/orchestrator.py b/src/orchestrator.py
+index be6b262..f5bce2f 100644
+--- a/src/orchestrator.py
++++ b/src/orchestrator.py
+@@ -5,10 +5,14 @@ MAX_ITERATIONS=4
+ def execute(request, inject=False, emit=lambda *args:None, spec_agent=specify, coder=code, reviewer=review):
+     spec=spec_agent(request); emit('spec',spec)
+     artifact=qa=None
++    acceptance_tests=None
+     for iteration in range(1,MAX_ITERATIONS+1):
+         artifact=coder(spec,artifact,qa,iteration)
++        if acceptance_tests is None:
++            acceptance_tests=artifact.test_code
++        artifact=artifact.model_copy(update={'test_code':acceptance_tests,'iteration':iteration})
+         if inject and iteration==1:
+-            artifact=artifact.model_copy(update={'implementation_code':artifact.implementation_code+'\nraise RuntimeError("Injected first-pass defect")\n'})
++            artifact=artifact.model_copy(update={'implementation_code':artifact.implementation_code+'\n# Injected logic defect: reject every token request.\nTokenBucket.allow = lambda self, *args, **kwargs: False\n'})
+         emit('code',artifact)
+         qa=reviewer(artifact)
+         if qa.status!='PASSED' and iteration==MAX_ITERATIONS:
+diff --git a/src/sandbox.py b/src/sandbox.py
+index ad536fe..7a194bb 100644
+--- a/src/sandbox.py
++++ b/src/sandbox.py
+@@ -1,4 +1,4 @@
+-import subprocess, tempfile, uuid, re
++import subprocess, tempfile, uuid, re, threading
+ from pathlib import Path
+ from dataclasses import dataclass
+ @dataclass
+@@ -18,13 +18,31 @@ def run(artifact):
+         (path/'test_solution.py').write_text(artifact.test_code)
+         command = ['docker','run','--rm','--name',name,'--network','none','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--memory','256m','--cpus','1','--pids-limit','32','--user','65534:65534','--tmpfs','/tmp:rw,noexec,nosuid,size=32m','-v',f'{directory}:/work:ro','-w','/work','devsquad-sandbox','python','-B','-m','pytest','-p','no:cacheprovider','-q','test_solution.py']
+         path.chmod(0o755)
++        output = bytearray()
+         try:
+-            result = subprocess.run(command,shell=False,capture_output=True,text=True,timeout=10)
+-            output = (result.stdout+'\n'+result.stderr)[-12000:]
+-            counts = {key:int(n) for n,key in re.findall(r'(\d+) (passed|failed|error|errors)',output.splitlines()[-2] if len(output.splitlines())>=2 else output)}
++            with subprocess.Popen(command, shell=False, stdout=subprocess.PIPE, stderr=subprocess.STDOUT) as process:
++                def drain():
++                    while chunk := process.stdout.read(4096):
++                        output.extend(chunk)
++                        if len(output)>12000:
++                            del output[:-12000]
++                reader=threading.Thread(target=drain, daemon=True)
++                reader.start()
++                try:
++                    exit_code=process.wait(timeout=10)
++                except subprocess.TimeoutExpired:
++                    process.kill()
++                    process.wait()
++                    return Execution(124,'Execution timed out after 10 seconds')
++                finally:
++                    reader.join(timeout=1)
++            text=output.decode(errors='replace')
++            summaries=[line for line in text.splitlines() if re.search(r'\b\d+ (?:passed|failed|errors?)\b',line)]
++            counts={key:int(n) for n,key in re.findall(r'(\d+) (passed|failed|error|errors)',summaries[-1] if summaries else '')}
+             failed=counts.get('failed',0)+counts.get('error',0)+counts.get('errors',0)
+-            return Execution(result.returncode,output,counts.get('passed',0)+failed,failed)
+-        except subprocess.TimeoutExpired:
+-            return Execution(124,'Execution timed out after 10 seconds')
++            return Execution(exit_code,text,counts.get('passed',0)+failed,failed)
+         finally:
+-            subprocess.run(['docker','rm','-f',name],capture_output=True,timeout=5,check=False)
++            try:
++                subprocess.run(['docker','rm','-f',name],capture_output=True,timeout=5,check=False)
++            except (OSError, subprocess.TimeoutExpired):
++                pass
+diff --git a/tests/test_orchestration.py b/tests/test_orchestration.py
+index 43cb062..dd8023d 100644
+--- a/tests/test_orchestration.py
++++ b/tests/test_orchestration.py
+@@ -15,3 +15,13 @@ def test_bound():
+     report,calls=scenario(5); assert report.status=='MAX_CYCLES_EXCEEDED' and calls==[1,2,3,4]
+ def test_repair():
+     report,calls=scenario(2); assert report.status=='PASSED' and calls==[1,2]
++
++def test_acceptance_tests_frozen():
++    seen=[]
++    def spec(r): return SpecArtifact(feature_name=r,requirements=[],test_cases=[],interfaces='')
++    def coder(s,p,q,i): return CodeArtifact(implementation_code='x=1',test_code=str(i),iteration=i)
++    def review(a):
++        seen.append(a.test_code)
++        return QAReport(tests_passed=False,total_tests=1,failed_tests=1,execution_output='',review_feedback=[],status='NEEDS_REVISION')
++    execute('demo',spec_agent=spec,coder=coder,reviewer=review)
++    assert seen==['1']*4
+diff --git a/tests/test_schemas.py b/tests/test_schemas.py
+index fe36b30..d7b712c 100644
+--- a/tests/test_schemas.py
++++ b/tests/test_schemas.py
+@@ -6,3 +6,17 @@ def test_roundtrip():
+     assert CodeArtifact.model_validate_json(a.model_dump_json())==a
+ def test_invalid():
+     with pytest.raises(ValidationError): CodeArtifact(implementation_code='x',test_code='',iteration=5)
++
++from src.schemas import SpecArtifact, QAReport
++
++def test_spec_validation():
++    a=SpecArtifact(feature_name='demo',requirements=['one'],test_cases=['one'],interfaces='f()')
++    assert SpecArtifact.model_validate_json(a.model_dump_json())==a
++    with pytest.raises(ValidationError):
++        SpecArtifact(feature_name='demo',requirements='one',test_cases=[],interfaces='')
++
++def test_qa_validation():
++    a=QAReport(tests_passed=True,total_tests=1,failed_tests=0,execution_output='',review_feedback=[],status='PASSED')
++    assert QAReport.model_validate_json(a.model_dump_json())==a
++    with pytest.raises(ValidationError):
++        QAReport.model_validate({**a.model_dump(),'status':'UNKNOWN'})

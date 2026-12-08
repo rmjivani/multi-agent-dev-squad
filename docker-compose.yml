@@ -5,3 +5,15 @@ services:
     network_mode: none
     read_only: true
     command: ["python", "--version"]
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.app
+    env_file: .env
+    environment:
+      TMPDIR: ${PWD}/.sandbox-work
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${PWD}/.sandbox-work:${PWD}/.sandbox-work
+    ports:
+      - '127.0.0.1:8501:8501'

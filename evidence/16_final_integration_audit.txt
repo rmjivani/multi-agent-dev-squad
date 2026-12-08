@@ -1,0 +1,250 @@
+=== STREAMLIT APP ===
+     1	import streamlit as st
+     2	from src.orchestrator import execute
+     3	st.set_page_config(page_title='DevSquad AI',layout='wide')
+     4	st.title('DevSquad AI')
+     5	request=st.text_area('Software feature request','Build a thread-safe Token Bucket rate limiter with burst allowance and deterministic clock injection for refill tests. Use class TokenBucket and method allow(tokens=1) returning bool. Test successful allowance, exhaustion and refill.')
+     6	inject=st.checkbox('Inject first-pass TokenBucket.allow logic defect')
+     7	if st.button('Launch development squad'):
+     8	    status=st.empty(); status.info('IN PROGRESS')
+     9	    spec,coder,qa=st.tabs(['Spec Board','Coder Terminal','QA Console'])
+    10	    timeline=st.container()
+    11	    def emit(kind,artifact):
+    12	        with timeline: st.write(kind.upper(),getattr(artifact,'iteration',''),getattr(artifact,'status',''))
+    13	        if kind=='spec':
+    14	            with spec: st.json(artifact.model_dump())
+    15	        elif kind=='code':
+    16	            status.info(f'IN PROGRESS — Iteration {artifact.iteration}/4')
+    17	            with coder:
+    18	                st.subheader(f'Iteration {artifact.iteration}'); st.code(artifact.implementation_code); st.code(artifact.test_code)
+    19	        else:
+    20	            with qa: st.code(artifact.execution_output); st.json(artifact.model_dump(exclude={'execution_output'}))
+    21	    try:
+    22	        _,artifact,report=execute(request,inject,emit)
+    23	        if report.status=='PASSED': status.success(f'CONVERGED — {artifact.iteration}/4')
+    24	        else: status.error('TERMINATED — MAX CYCLES')
+    25	    except Exception as exc: status.error(f'Execution error: {exc}')
+
+=== SCHEMAS ===
+     1	from typing import Literal
+     2	from pydantic import BaseModel, ConfigDict, Field
+     3	class Artifact(BaseModel):
+     4	    model_config = ConfigDict(extra='forbid', strict=True)
+     5	class SpecArtifact(Artifact):
+     6	    feature_name: str
+     7	    requirements: list[str]
+     8	    test_cases: list[str]
+     9	    interfaces: str
+    10	class CodeArtifact(Artifact):
+    11	    implementation_code: str
+    12	    test_code: str
+    13	    iteration: int = Field(ge=1, le=4)
+    14	    generated_test_code: str = ""
+    15	    test_source: Literal["generated", "reference"] = "generated"
+    16	
+    17	class QAReport(Artifact):
+    18	    tests_passed: bool
+    19	    total_tests: int = Field(ge=0)
+    20	    failed_tests: int = Field(ge=0)
+    21	    execution_output: str
+    22	    review_feedback: list[str]
+    23	    status: Literal['PASSED','NEEDS_REVISION','MAX_CYCLES_EXCEEDED']
+    24	class Review(Artifact):
+    25	    review_feedback: list[str]
+
+=== CODER AGENT ===
+     1	from .common import ask
+     2	from src.schemas import CodeArtifact
+     3	
+     4	
+     5	def code(spec, previous, qa, iteration):
+     6	    result = ask(
+     7	        """
+     8	        You are a Python implementation engineer.
+     9	
+    10	        Generate solution.py and pytest test_solution.py
+    11	        importing solution. Use the standard library for
+    12	        implementation and pytest for testing.
+    13	
+    14	        On the first iteration:
+    15	        - Generate tests covering the acceptance criteria.
+    16	        - Verify the arithmetic of every expected result.
+    17	        - Use deterministic clocks for time-dependent tests.
+    18	        - Avoid sleep and real-time refill during tests.
+    19	        - Prefer public behavior over private attributes.
+    20	        - Use pytest.approx for fractional comparisons.
+    21	
+    22	        For Token Bucket tests:
+    23	        - Use an injected fake clock in every test.
+    24	        - Keep the clock fixed during concurrent requests.
+    25	        - Track remaining tokens after every successful request.
+    26	        - Example: consume all 5 tokens, advance 1 second
+    27	          at 2 tokens/second, consume 2 tokens, then advance
+    28	          1.5 seconds. Exactly 3 tokens are now available,
+    29	          not 5.
+    30	        - Verify successful allowance and rejection after
+    31	          exhaustion.
+    32	        - Verify refill and maximum burst capacity.
+    33	
+    34	        On repairs:
+    35	        - Change implementation only.
+    36	        - The orchestrator freezes the first acceptance suite.
+    37	        - Never remove or weaken acceptance tests.
+    38	        - Repair the latest QA diagnostic.
+    39	        - Remove any intentionally injected logic override
+    40	          and restore correct algorithmic behavior.
+    41	
+    42	        No network access, subprocesses, or external files.
+    43	        """,
+    44	        {
+    45	            "spec": spec.model_dump(),
+    46	            "previous": previous.model_dump() if previous else None,
+    47	            "qa": qa.model_dump() if qa else None,
+    48	            "iteration": iteration,
+    49	        },
+    50	        CodeArtifact,
+    51	    )
+    52	    return result.model_copy(update={"iteration": iteration})
+
+=== SPEC AGENT ===
+     1	from .common import ask
+     2	from src.schemas import SpecArtifact
+     3	
+     4	
+     5	def specify(request):
+     6	    return ask(
+     7	        """
+     8	        You are a product specification engineer.
+     9	
+    10	        Define deterministic acceptance criteria, interfaces,
+    11	        and edge cases for a Python standard-library algorithm.
+    12	        Do not implement code.
+    13	
+    14	        Acceptance criteria must be mathematically consistent,
+    15	        reproducible, and independently verifiable.
+    16	
+    17	        For time-dependent algorithms:
+    18	        - Require an injectable deterministic clock.
+    19	        - Avoid wall-clock timing and sleep-based tests.
+    20	        - Account for every state change before defining
+    21	          expected results.
+    22	
+    23	        For Token Bucket rate limiters:
+    24	        - Start with a full bucket.
+    25	        - Refill according to elapsed time and refill rate.
+    26	        - Cap the balance at bucket capacity.
+    27	        - Subtract tokens only after successful requests.
+    28	        - Freeze the clock during concurrency tests.
+    29	        - Verify refill arithmetic after every consumption.
+    30	        - Prefer testing public behavior over private state.
+    31	
+    32	        Include successful requests, exhaustion, refill,
+    33	        burst capacity, and concurrency acceptance criteria.
+    34	        """,
+    35	        {"request": request},
+    36	        SpecArtifact,
+    37	    )
+
+=== SANDBOX ===
+     1	import subprocess, tempfile, uuid, re, threading
+     2	from pathlib import Path
+     3	from dataclasses import dataclass
+     4	@dataclass
+     5	class Execution:
+     6	    exit_code: int
+     7	    output: str
+     8	    total: int = 0
+     9	    failed: int = 0
+    10	    @property
+    11	    def tests_passed(self): return self.exit_code == 0
+    12	
+    13	def run(artifact):
+    14	    name = 'devsquad-' + uuid.uuid4().hex
+    15	    with tempfile.TemporaryDirectory() as directory:
+    16	        path = Path(directory)
+    17	        (path/'solution.py').write_text(artifact.implementation_code)
+    18	        (path/'test_solution.py').write_text(artifact.test_code)
+    19	        command = ['docker','run','--rm','--name',name,'--network','none','--read-only','--cap-drop','ALL','--security-opt','no-new-privileges','--memory','256m','--cpus','1','--pids-limit','32','--user','65534:65534','--tmpfs','/tmp:rw,noexec,nosuid,size=32m','-v',f'{directory}:/work:ro','-w','/work','devsquad-sandbox','python','-B','-m','pytest','-p','no:cacheprovider','-q','test_solution.py']
+    20	        path.chmod(0o755)
+    21	        output = bytearray()
+    22	        try:
+    23	            with subprocess.Popen(command, shell=False, stdout=subprocess.PIPE, stderr=subprocess.STDOUT) as process:
+    24	                def drain():
+    25	                    while chunk := process.stdout.read(4096):
+    26	                        output.extend(chunk)
+    27	                        if len(output)>12000:
+    28	                            del output[:-12000]
+    29	                reader=threading.Thread(target=drain, daemon=True)
+    30	                reader.start()
+    31	                try:
+    32	                    exit_code=process.wait(timeout=10)
+    33	                except subprocess.TimeoutExpired:
+    34	                    process.kill()
+    35	                    process.wait()
+    36	                    return Execution(124,'Execution timed out after 10 seconds')
+    37	                finally:
+    38	                    reader.join(timeout=1)
+    39	            text=output.decode(errors='replace')
+    40	            summaries=[line for line in text.splitlines() if re.search(r'\b\d+ (?:passed|failed|errors?)\b',line)]
+    41	            counts={key:int(n) for n,key in re.findall(r'(\d+) (passed|failed|error|errors)',summaries[-1] if summaries else '')}
+    42	            failed=counts.get('failed',0)+counts.get('error',0)+counts.get('errors',0)
+    43	            return Execution(exit_code,text,counts.get('passed',0)+failed,failed)
+    44	        finally:
+    45	            try:
+    46	                subprocess.run(['docker','rm','-f',name],capture_output=True,timeout=5,check=False)
+    47	            except (OSError, subprocess.TimeoutExpired):
+    48	                pass
+
+=== ORCHESTRATION TESTS ===
+from src.orchestrator import execute
+from src.schemas import SpecArtifact,CodeArtifact,QAReport
+def scenario(passes):
+    calls=[]
+    def spec(r): return SpecArtifact(feature_name=r,requirements=[],test_cases=[],interfaces='')
+    def coder(s,p,q,i):
+        calls.append(i); return CodeArtifact(implementation_code='',test_code='',iteration=i)
+    def review(a):
+        ok=a.iteration>=passes
+        return QAReport(tests_passed=ok,total_tests=1,failed_tests=int(not ok),execution_output='',review_feedback=[],status='PASSED' if ok else 'NEEDS_REVISION')
+    return execute('demo',spec_agent=spec,coder=coder,reviewer=review)[2],calls
+def test_clean():
+    report,calls=scenario(1); assert report.status=='PASSED' and calls==[1]
+def test_bound():
+    report,calls=scenario(5); assert report.status=='MAX_CYCLES_EXCEEDED' and calls==[1,2,3,4]
+def test_repair():
+    report,calls=scenario(2); assert report.status=='PASSED' and calls==[1,2]
+
+def test_acceptance_tests_frozen():
+    seen=[]
+    def spec(r): return SpecArtifact(feature_name=r,requirements=[],test_cases=[],interfaces='')
+    def coder(s,p,q,i): return CodeArtifact(implementation_code='x=1',test_code=str(i),iteration=i)
+    def review(a):
+        seen.append(a.test_code)
+        return QAReport(tests_passed=False,total_tests=1,failed_tests=1,execution_output='',review_feedback=[],status='NEEDS_REVISION')
+    execute('demo',spec_agent=spec,coder=coder,reviewer=review)
+    assert seen==['1']*4
+
+=== SANDBOX TESTS ===
+from src.sandbox import run
+from src.schemas import CodeArtifact
+def execute(code,test): return run(CodeArtifact(implementation_code=code,test_code=test,iteration=1))
+def test_pass(): assert execute('x=1','from solution import x\ndef test_x(): assert x==1').tests_passed
+def test_failure():
+    r=execute('x=1','from solution import x\ndef test_x(): assert x==2'); assert not r.tests_passed and 'AssertionError' in r.output
+def test_timeout(): assert execute('while True: pass','import solution').exit_code==124
+
+=== GITIGNORE ===
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+
+.sandbox-work/
+
+=== BASELINE TAG ===
+ai-generated-baseline
+
+=== GIT HISTORY ===
+fbc87b6 Initial AI-generated multi-agent development squad
+
+=== SECRET FILE TRACKING CHECK ===

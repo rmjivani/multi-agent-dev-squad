@@ -1,0 +1,19 @@
+=== Baseline Git Tag ===
+fbc87b6 Initial AI-generated multi-agent development squad
+
+=== Working Tree ===
+ M .DS_Store
+?? .python-version
+?? evidence/
+?? uv.lock
+
+=== Secret Protection ===
+.env
+
+=== Evidence Files ===
+total 176
+-rw-r--r--@ 1 rizwan  staff    71K Dec  7 19:59 01_baseline_pytest_results.png
+-rw-r--r--@ 1 rizwan  staff   333B Dec  7 19:53 01_environment_and_baseline.txt
+-rw-r--r--@ 1 rizwan  staff   3.0K Dec  7 19:58 02_baseline_docker_build.txt
+-rw-r--r--@ 1 rizwan  staff   1.1K Dec  7 19:59 03_baseline_pytest.txt
+-rw-r--r--@ 1 rizwan  staff   218B Dec  7 20:03 04_pre_audit_verification.txt

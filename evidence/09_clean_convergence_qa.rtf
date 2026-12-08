@@ -1,0 +1,154 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2908
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fmodern\fcharset0 Courier;\f1\fswiss\fcharset0 Helvetica;\f2\fmodern\fcharset0 Courier-Bold;
+}
+{\colortbl;\red255\green255\blue255;\red109\green112\blue131;\red245\green245\blue244;\red35\green34\blue32;
+\red38\green163\blue139;\red230\green89\blue18;\red26\green108\blue217;\red35\green34\blue32;\red2\green32\blue41;
+\red255\green255\blue255;\red37\green146\blue134;\red33\green118\blue199;\red89\green90\blue183;\red189\green54\blue19;
+\red36\green187\blue67;}
+{\*\expandedcolortbl;;\cssrgb\c50196\c51765\c58431;\cssrgb\c96863\c96863\c96471;\cssrgb\c18431\c17647\c16863;
+\cssrgb\c16078\c69020\c61569;\cssrgb\c92941\c43529\c7451;\cssrgb\c10980\c51373\c88235;\cssrgb\c18431\c17647\c16863\c60000;\cssrgb\c0\c16863\c21176;
+\cssrgb\c100000\c100000\c100000;\cssrgb\c16471\c63137\c59608;\cssrgb\c14902\c54510\c82353;\cssrgb\c42353\c44314\c76863;\cssrgb\c79608\c29412\c8627;
+\cssrgb\c12941\c76471\c32941;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs21 \cf2 \cb3 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 .......\cf4 \strokec4                                                                   \cf2 \strokec2 [\cf5 \strokec5 100\cf6 \strokec6 %\cf2 \strokec2 ]\cf4 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf5 \strokec5 7\cf4 \strokec4  passed \cf7 \strokec7 in\cf4 \strokec4  \cf5 \strokec5 0\cf2 \strokec2 .\cf4 \strokec4 02s
+\fs18 \cb1 \
+\pard\pardeftab720\partightenfactor0
+
+\f1\fs32 \cf8 \strokec8 \
+\pard\pardeftab720\partightenfactor0
+
+\f2\b\fs21 \cf9 \cb10 \strokec9 \{
+\f0\b0 \cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf9 \cb10 \strokec9 "tests_passed":\cf11 \strokec11 true\cf4 \cb1 \strokec4 \
+\cf9 \cb10 \strokec9 "total_tests":\cf12 \strokec12 7\cf4 \cb1 \strokec4 \
+\cf9 \cb10 \strokec9 "failed_tests":\cf12 \strokec12 0\cf4 \cb1 \strokec4 \
+\cf9 \cb10 \strokec9 "review_feedback":
+\f2\b [
+\f0\b0 \cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf13 \cb10 \strokec13 0\cf9 \strokec9 :\cf14 \strokec14 "The implementation of the TokenBucket class correctly enforces capacity, refill rate, and concurrency semantics as tested by the comprehensive acceptance tests."\cf4 \cb1 \strokec4 \
+\cf13 \cb10 \strokec13 1\cf9 \strokec9 :\cf14 \strokec14 "Input validation is robust, raising errors for invalid capacity, refill_rate, clock, and tokens parameters as expected."\cf4 \cb1 \strokec4 \
+\cf13 \cb10 \strokec13 2\cf9 \strokec9 :\cf14 \strokec14 "Token replenishment logic correctly handles fractional tokens and non-monotonic clock behavior by capping refill and maintaining last_refill timestamp to prevent token inflation."\cf4 \cb1 \strokec4 \
+\cf13 \cb10 \strokec13 3\cf9 \strokec9 :\cf14 \strokec14 "Thread safety is ensured by proper use of threading.Lock around mutating state, preventing race conditions during concurrent access."\cf4 \cb1 \strokec4 \
+\cf13 \cb10 \strokec13 4\cf9 \strokec9 :\cf14 \strokec14 "All acceptance tests pass including edge cases for zero tokens, exceeding capacities, fractional refills, and multi-threaded consumption."\cf4 \cb1 \strokec4 \
+\cf13 \cb10 \strokec13 5\cf9 \strokec9 :\cf14 \strokec14 "No security vulnerabilities or correctness defects found in the implementation relative to the provided tests."\cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+
+\f2\b \cf9 \cb10 \strokec9 ]
+\f0\b0 \cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf9 \cb10 \strokec9 "status":\cf14 \strokec14 "NEEDS_REVISION"\cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+
+\f2\b \cf9 \cb10 \strokec9 \}
+\f0\b0 \cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf2 \cb3 \strokec2 ....\cf4 \strokec4 F\cf2 \strokec2 ..\cf4 \strokec4                                                                   \cf2 \strokec2 [\cf5 \strokec5 100\cf6 \strokec6 %\cf2 \strokec2 ]\cf4 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf6 \strokec6 ===================================\cf4 \strokec4  FAILURES \cf6 \strokec6 ===================================\cf4 \strokec4 \
+_____________________________ test_burst_capacity ______________________________\
+\
+    \cf7 \strokec7 def\cf4 \strokec4  
+\f2\b \cf7 \strokec7 test_burst_capacity
+\f0\b0 \cf2 \strokec2 ():\cf4 \strokec4 \
+        bucket\cf2 \strokec2 ,\cf4 \strokec4  clock \cf6 \strokec6 =\cf4 \strokec4  make_bucket\cf2 \strokec2 ()\cf4 \strokec4 \
+        \cf7 \strokec7 assert\cf4 \strokec4  bucket\cf2 \strokec2 .\cf4 \strokec4 allow\cf2 \strokec2 (\cf5 \strokec5 5\cf2 \strokec2 )\cf4 \strokec4  \cf7 \strokec7 is\cf4 \strokec4  \cf15 \strokec15 True\cf4 \strokec4 \
+        clock\cf2 \strokec2 .\cf4 \strokec4 advance\cf2 \strokec2 (\cf5 \strokec5 100\cf2 \strokec2 )\cf4 \strokec4 \
+        \cf7 \strokec7 assert\cf4 \strokec4  bucket\cf2 \strokec2 .\cf4 \strokec4 allow\cf2 \strokec2 (\cf5 \strokec5 6\cf2 \strokec2 )\cf4 \strokec4  \cf7 \strokec7 is\cf4 \strokec4  \cf15 \strokec15 False\cf4 \strokec4 \
+        \cf7 \strokec7 assert\cf4 \strokec4  bucket\cf2 \strokec2 .\cf4 \strokec4 allow\cf2 \strokec2 (\cf5 \strokec5 5\cf2 \strokec2 )\cf4 \strokec4  \cf7 \strokec7 is\cf4 \strokec4  \cf15 \strokec15 True\cf4 \strokec4 \
+\cf6 \strokec6 >\cf4 \strokec4        \cf7 \strokec7 assert\cf4 \strokec4  bucket\cf2 \strokec2 .\cf4 \strokec4 allow\cf2 \strokec2 (\cf5 \strokec5 1\cf2 \strokec2 )\cf4 \strokec4  \cf7 \strokec7 is\cf4 \strokec4  \cf15 \strokec15 False\cf4 \strokec4 \
+E       \cf7 \strokec7 assert\cf4 \strokec4  \cf15 \strokec15 True\cf4 \strokec4  \cf7 \strokec7 is\cf4 \strokec4  \cf15 \strokec15 False\cf4 \strokec4 \
+E        \cf6 \strokec6 +\cf4 \strokec4   where \cf15 \strokec15 True\cf4 \strokec4  \cf6 \strokec6 =\cf4 \strokec4  allow\cf2 \strokec2 (\cf5 \strokec5 1\cf2 \strokec2 )\cf4 \strokec4 \
+E        \cf6 \strokec6 +\cf4 \strokec4     where allow \cf6 \strokec6 =\cf4 \strokec4  \cf6 \strokec6 <\cf4 \strokec4 solution\cf2 \strokec2 .\cf4 \strokec4 TokenBucket object at \cf5 \strokec5 0xffffb7f63b90\cf6 \strokec6 >\cf2 \strokec2 .\cf4 \strokec4 allow\
+\
+test_solution\cf2 \strokec2 .\cf4 \strokec4 py\cf2 \strokec2 :\cf5 \strokec5 65\cf2 \strokec2 :\cf4 \strokec4  AssertionError\
+\cf6 \strokec6 ===========================\cf4 \strokec4  short test summary info \cf6 \strokec6 ============================\cf4 \strokec4 \
+FAILED test_solution\cf2 \strokec2 .\cf4 \strokec4 py\cf2 \strokec2 ::\cf4 \strokec4 test_burst_capacity \cf6 \strokec6 -\cf4 \strokec4  \cf7 \strokec7 assert\cf4 \strokec4  \cf15 \strokec15 True\cf4 \strokec4  \cf7 \strokec7 is\cf4 \strokec4  \cf15 \strokec15 False\cf4 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf5 \strokec5 1\cf4 \strokec4  failed\cf2 \strokec2 ,\cf4 \strokec4  \cf5 \strokec5 6\cf4 \strokec4  passed \cf7 \strokec7 in\cf4 \strokec4  \cf5 \strokec5 0\cf2 \strokec2 .\cf4 \strokec4 03s
+\fs18 \cb1 \
+\pard\pardeftab720\partightenfactor0
+
+\f1\fs32 \cf8 \strokec8 \
+\pard\pardeftab720\partightenfactor0
+
+\f2\b\fs21 \cf9 \cb10 \strokec9 \{
+\f0\b0 \cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf9 \cb10 \strokec9 "tests_passed":\cf11 \strokec11 false\cf4 \cb1 \strokec4 \
+\cf9 \cb10 \strokec9 "total_tests":\cf12 \strokec12 7\cf4 \cb1 \strokec4 \
+\cf9 \cb10 \strokec9 "failed_tests":\cf12 \strokec12 1\cf4 \cb1 \strokec4 \
+\cf9 \cb10 \strokec9 "review_feedback":
+\f2\b [
+\f0\b0 \cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf13 \cb10 \strokec13 0\cf9 \strokec9 :\cf14 \strokec14 "The implementation of the TokenBucket class correctly enforces capacity and refill_rate constraints and properly handles concurrency using locks."\cf4 \cb1 \strokec4 \
+\cf13 \cb10 \strokec13 1\cf9 \strokec9 :\cf14 \strokec14 "All input validation checks are solid, avoiding invalid initialization or improper token requests."\cf4 \cb1 \strokec4 \
+\cf13 \cb10 \strokec13 2\cf9 \strokec9 :\cf14 \strokec14 "The replenishment of tokens and adjustment of last_refill timestamp are carefully performed with handling of excess tokens to ensure capacity is not exceeded, which is good."\cf4 \cb1 \strokec4 \
+\cf13 \cb10 \strokec13 3\cf9 \strokec9 :\cf14 \strokec14 "The allow() method behaves correctly for zero and out-of-bounds token requests, and the locking assures thread safety."\cf4 \cb1 \strokec4 \
+\cf13 \cb10 \strokec13 4\cf9 \strokec9 :\cf14 \strokec14 "However, the test_burst_capacity test fails because after advancing the clock enough to fully refill the bucket, a call to allow(5) succeeds (correct), but the subsequent call to allow(1) incorrectly returns True, while the test expects False (since only 5 tokens capacity)."\cf4 \cb1 \strokec4 \
+\cf13 \cb10 \strokec13 5\cf9 \strokec9 :\cf14 \strokec14 "This indicates a problem in token accounting: the bucket allows consuming more tokens than capacity when refilled, possibly due to floating-point rounding or the handling of last_refill/time_excess calculation allowing tokens to exceed capacity during concurrent calls or repeated calls without advancing time."\cf4 \cb1 \strokec4 \
+\cf13 \cb10 \strokec13 6\cf9 \strokec9 :\cf14 \strokec14 "Specifically, after allowing 5 tokens, the bucket should have 0 tokens left, and allow(1) should be False because capacity is 5 and tokens should not accumulate beyond capacity."\cf4 \cb1 \strokec4 \
+\cf13 \cb10 \strokec13 7\cf9 \strokec9 :\cf14 \strokec14 "The logic updating self._last_refill when capping tokens to capacity introduces an offset (time_excess) that may cause tokens to be effectively overcounted on subsequent calls."\cf4 \cb1 \strokec4 \
+\cf13 \cb10 \strokec13 8\cf9 \strokec9 :\cf14 \strokec14 "This defect manifests as the bucket allowing 6 tokens (5 + 1) despite capacity being 5."\cf4 \cb1 \strokec4 \
+\cf13 \cb10 \strokec13 9\cf9 \strokec9 :\cf14 \strokec14 "A corrected approach is to set self._tokens to capacity, and set self._last_refill to now without subtracting time_excess, because the last_fill timestamp adjustment complicates correct refill calculations."\cf4 \cb1 \strokec4 \
+\cf13 \cb10 \strokec13 10\cf9 \strokec9 :\cf14 \strokec14 "Alternatively, remove the adjustment of self._last_refill and simply cap tokens at capacity, relying on elapsed time for the next refill."\cf4 \cb1 \strokec4 \
+\cf13 \cb10 \strokec13 11\cf9 \strokec9 :\cf14 \strokec14 "Fixing the token capping logic resolves the failing test and ensures that subsequent token requests beyond capacity properly return False as expected."\cf4 \cb1 \strokec4 \
+\cf13 \cb10 \strokec13 12\cf9 \strokec9 :\cf14 \strokec14 "No other issues or security defects were found."\cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+
+\f2\b \cf9 \cb10 \strokec9 ]
+\f0\b0 \cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf9 \cb10 \strokec9 "status":\cf14 \strokec14 "NEEDS_REVISION"\cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+
+\f2\b \cf9 \cb10 \strokec9 \}
+\f0\b0 \cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf2 \cb3 \strokec2 .......\cf4 \strokec4                                                                   \cf2 \strokec2 [\cf5 \strokec5 100\cf6 \strokec6 %\cf2 \strokec2 ]\cf4 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf5 \strokec5 7\cf4 \strokec4  passed \cf7 \strokec7 in\cf4 \strokec4  \cf5 \strokec5 0\cf2 \strokec2 .\cf4 \strokec4 02s
+\fs18 \cb1 \
+\pard\pardeftab720\partightenfactor0
+
+\f1\fs32 \cf8 \strokec8 \
+\pard\pardeftab720\partightenfactor0
+
+\f2\b\fs21 \cf9 \cb10 \strokec9 \{
+\f0\b0 \cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf9 \cb10 \strokec9 "tests_passed":\cf11 \strokec11 true\cf4 \cb1 \strokec4 \
+\cf9 \cb10 \strokec9 "total_tests":\cf12 \strokec12 7\cf4 \cb1 \strokec4 \
+\cf9 \cb10 \strokec9 "failed_tests":\cf12 \strokec12 0\cf4 \cb1 \strokec4 \
+\cf9 \cb10 \strokec9 "review_feedback":
+\f2\b []
+\f0\b0 \cf4 \cb1 \strokec4 \
+\cf9 \cb10 \strokec9 "status":\cf14 \strokec14 "PASSED"\cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+
+\f2\b \cf9 \cb10 \strokec9 \}
+\f0\b0 \cf4 \cb1 \strokec4 \
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f1\fs24 \cf4 \cb10 SPEC\cb1 \
+\cb10 CODE 
+\f0\fs18 \cb3 1
+\f1\fs24 \cb1 \
+\cb10 QA NEEDS_REVISION\cb1 \
+\cb10 CODE 
+\f0\fs18 \cb3 2
+\f1\fs24 \cb1 \
+\cb10 QA NEEDS_REVISION\cb1 \
+\cb10 CODE 
+\f0\fs18 \cb3 3
+\f1\fs24 \cb1 \
+\cb10 QA PASSED\cb1 \
+}

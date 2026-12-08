@@ -1,0 +1,12 @@
+=== Environment Verification ===
+Mon Dec  7 19:53:31 PST 2026
+
+git version 2.55.0
+uv 0.13.10 (Homebrew 2026-11-24 aarch64-apple-darwin)
+Docker version 29.10.1, build c48360f
+Docker Compose version v5.8.1
+Docker Engine: 29.10.1
+
+=== Baseline Commit ===
+fbc87b6 Initial AI-generated multi-agent development squad
+ai-generated-baseline

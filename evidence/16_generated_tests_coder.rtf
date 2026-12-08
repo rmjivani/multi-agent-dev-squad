@@ -1,0 +1,276 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2908
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica-Bold;\f1\fswiss\fcharset0 Helvetica;\f2\fmodern\fcharset0 Courier;
+\f3\fmodern\fcharset0 Courier-Bold;\f4\fmodern\fcharset0 Courier-Oblique;}
+{\colortbl;\red255\green255\blue255;\red35\green34\blue32;\red255\green255\blue255;\red28\green57\blue165;
+\red26\green108\blue217;\red245\green245\blue244;\red109\green112\blue131;\red230\green89\blue18;\red38\green163\blue139;
+\red24\green159\blue45;\red36\green187\blue67;\red35\green34\blue32;}
+{\*\expandedcolortbl;;\cssrgb\c18431\c17647\c16863;\cssrgb\c100000\c100000\c100000;\cssrgb\c14118\c30980\c70588;
+\cssrgb\c10980\c51373\c88235;\cssrgb\c96863\c96863\c96471;\cssrgb\c50196\c51765\c58431;\cssrgb\c92941\c43529\c7451;\cssrgb\c16078\c69020\c61569;
+\cssrgb\c3529\c67059\c23137;\cssrgb\c12941\c76471\c32941;\cssrgb\c18431\c17647\c16863\c60000;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\b\fs42 \AppleTypeServices\AppleTypeServicesF65539 \cf2 \cb3 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Iteration 1{\field{\*\fldinst{HYPERLINK "http://localhost:8501/#iteration-1"}}{\fldrslt \cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf4 \
+}}\pard\pardeftab720\sa240\partightenfactor0
+
+\f1\b0\fs21 \AppleTypeServices \cf2 Active test source: GENERATED\cb1 \
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f0\b\fs24 \cf2 \cb3 Generated implementation
+\f1\b0 \cb1 \
+\pard\pardeftab720\partightenfactor0
+
+\f2\fs21 \cf5 \cb6 \strokec5 from\cf2 \strokec2  collections \cf5 \strokec5 import\cf2 \strokec2  OrderedDict\
+\
+\cf5 \strokec5 class\cf2 \strokec2  
+\f3\b \cf5 \strokec5 LRUCache
+\f2\b0 \cf7 \strokec7 :\cf2 \strokec2 \
+    \cf5 \strokec5 def\cf2 \strokec2  
+\f3\b \cf5 \strokec5 __init__
+\f2\b0 \cf7 \strokec7 (\cf2 \strokec2 self\cf7 \strokec7 ,\cf2 \strokec2  capacity\cf7 \strokec7 :\cf2 \strokec2  int\cf7 \strokec7 ):\cf2 \strokec2 \
+        \cf5 \strokec5 if\cf2 \strokec2  capacity \cf8 \strokec8 <=\cf2 \strokec2  \cf9 \strokec9 0\cf7 \strokec7 :\cf2 \strokec2 \
+            \cf5 \strokec5 raise\cf2 \strokec2  ValueError\cf7 \strokec7 (\cf10 \strokec10 "Capacity must be a positive integer"\cf7 \strokec7 )\cf2 \strokec2 \
+        self\cf7 \strokec7 .\cf2 \strokec2 capacity \cf8 \strokec8 =\cf2 \strokec2  capacity\
+        self\cf7 \strokec7 .\cf2 \strokec2 cache \cf8 \strokec8 =\cf2 \strokec2  OrderedDict\cf7 \strokec7 ()\cf2 \strokec2 \
+\
+    \cf5 \strokec5 def\cf2 \strokec2  
+\f3\b \cf5 \strokec5 get
+\f2\b0 \cf7 \strokec7 (\cf2 \strokec2 self\cf7 \strokec7 ,\cf2 \strokec2  key\cf7 \strokec7 :\cf2 \strokec2  int\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ->\cf2 \strokec2  int\cf7 \strokec7 :\cf2 \strokec2 \
+        \cf5 \strokec5 if\cf2 \strokec2  key \cf5 \strokec5 not\cf2 \strokec2  \cf5 \strokec5 in\cf2 \strokec2  self\cf7 \strokec7 .\cf2 \strokec2 cache\cf7 \strokec7 :\cf2 \strokec2 \
+            \cf5 \strokec5 return\cf2 \strokec2  \cf8 \strokec8 -\cf9 \strokec9 1\cf2 \strokec2 \
+        
+\f4\i \cf7 \strokec7 # Move key to end to mark as recently used
+\f2\i0 \cf2 \strokec2 \
+        self\cf7 \strokec7 .\cf2 \strokec2 cache\cf7 \strokec7 .\cf2 \strokec2 move_to_end\cf7 \strokec7 (\cf2 \strokec2 key\cf7 \strokec7 )\cf2 \strokec2 \
+        \cf5 \strokec5 return\cf2 \strokec2  self\cf7 \strokec7 .\cf2 \strokec2 cache\cf7 \strokec7 [\cf2 \strokec2 key\cf7 \strokec7 ]\cf2 \strokec2 \
+\
+    \cf5 \strokec5 def\cf2 \strokec2  
+\f3\b \cf5 \strokec5 put
+\f2\b0 \cf7 \strokec7 (\cf2 \strokec2 self\cf7 \strokec7 ,\cf2 \strokec2  key\cf7 \strokec7 :\cf2 \strokec2  int\cf7 \strokec7 ,\cf2 \strokec2  value\cf7 \strokec7 :\cf2 \strokec2  int\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ->\cf2 \strokec2  \cf11 \strokec11 None\cf7 \strokec7 :\cf2 \strokec2 \
+        \cf5 \strokec5 if\cf2 \strokec2  key \cf5 \strokec5 in\cf2 \strokec2  self\cf7 \strokec7 .\cf2 \strokec2 cache\cf7 \strokec7 :\cf2 \strokec2 \
+            
+\f4\i \cf7 \strokec7 # Update value and mark as recently used
+\f2\i0 \cf2 \strokec2 \
+            self\cf7 \strokec7 .\cf2 \strokec2 cache\cf7 \strokec7 .\cf2 \strokec2 move_to_end\cf7 \strokec7 (\cf2 \strokec2 key\cf7 \strokec7 )\cf2 \strokec2 \
+            self\cf7 \strokec7 .\cf2 \strokec2 cache\cf7 \strokec7 [\cf2 \strokec2 key\cf7 \strokec7 ]\cf2 \strokec2  \cf8 \strokec8 =\cf2 \strokec2  value\
+        \cf5 \strokec5 else\cf7 \strokec7 :\cf2 \strokec2 \
+            \cf5 \strokec5 if\cf2 \strokec2  len\cf7 \strokec7 (\cf2 \strokec2 self\cf7 \strokec7 .\cf2 \strokec2 cache\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  self\cf7 \strokec7 .\cf2 \strokec2 capacity\cf7 \strokec7 :\cf2 \strokec2 \
+                
+\f4\i \cf7 \strokec7 # Pop least recently used (first item)
+\f2\i0 \cf2 \strokec2 \
+                self\cf7 \strokec7 .\cf2 \strokec2 cache\cf7 \strokec7 .\cf2 \strokec2 popitem\cf7 \strokec7 (\cf2 \strokec2 last\cf8 \strokec8 =\cf11 \strokec11 False\cf7 \strokec7 )\cf2 \strokec2 \
+            self\cf7 \strokec7 .\cf2 \strokec2 cache\cf7 \strokec7 [\cf2 \strokec2 key\cf7 \strokec7 ]\cf2 \strokec2  \cf8 \strokec8 =\cf2 \strokec2  value\
+            
+\f4\i \cf7 \strokec7 # Key is already at the end as newly inserted
+\f2\i0\fs18 \cf2 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+
+\f1\fs32 \cf12 \strokec12 \
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f0\b\fs24 \cf2 \cb3 \strokec2 Executed acceptance tests
+\f1\b0 \cb1 \
+\pard\pardeftab720\partightenfactor0
+
+\f2\fs21 \cf5 \cb6 \strokec5 import\cf2 \strokec2  pytest\
+\cf5 \strokec5 from\cf2 \strokec2  solution \cf5 \strokec5 import\cf2 \strokec2  LRUCache\
+\
+\
+\cf5 \strokec5 def\cf2 \strokec2  
+\f3\b \cf5 \strokec5 test_basic_insertion_and_retrieval
+\f2\b0 \cf7 \strokec7 ():\cf2 \strokec2 \
+    cache \cf8 \strokec8 =\cf2 \strokec2  LRUCache\cf7 \strokec7 (\cf9 \strokec9 3\cf7 \strokec7 )\cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 1\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 10\cf7 \strokec7 )\cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 2\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 20\cf7 \strokec7 )\cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 3\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 30\cf7 \strokec7 )\cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 1\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf9 \strokec9 10\cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 2\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf9 \strokec9 20\cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 3\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf9 \strokec9 30\cf2 \strokec2 \
+\
+\
+\cf5 \strokec5 def\cf2 \strokec2  
+\f3\b \cf5 \strokec5 test_retrieval_of_missing_keys
+\f2\b0 \cf7 \strokec7 ():\cf2 \strokec2 \
+    cache \cf8 \strokec8 =\cf2 \strokec2  LRUCache\cf7 \strokec7 (\cf9 \strokec9 2\cf7 \strokec7 )\cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 100\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf8 \strokec8 -\cf9 \strokec9 1\cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 1\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 10\cf7 \strokec7 )\cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 2\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf8 \strokec8 -\cf9 \strokec9 1\cf2 \strokec2 \
+\
+\
+\cf5 \strokec5 def\cf2 \strokec2  
+\f3\b \cf5 \strokec5 test_updating_existing_keys
+\f2\b0 \cf7 \strokec7 ():\cf2 \strokec2 \
+    cache \cf8 \strokec8 =\cf2 \strokec2  LRUCache\cf7 \strokec7 (\cf9 \strokec9 2\cf7 \strokec7 )\cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 1\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 10\cf7 \strokec7 )\cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 1\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 15\cf7 \strokec7 )\cf2 \strokec2   
+\f4\i \cf7 \strokec7 # update
+\f2\i0 \cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 1\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf9 \strokec9 15\cf2 \strokec2 \
+\
+\
+\cf5 \strokec5 def\cf2 \strokec2  
+\f3\b \cf5 \strokec5 test_eviction_upon_exceeding_capacity
+\f2\b0 \cf7 \strokec7 ():\cf2 \strokec2 \
+    cache \cf8 \strokec8 =\cf2 \strokec2  LRUCache\cf7 \strokec7 (\cf9 \strokec9 2\cf7 \strokec7 )\cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 1\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 10\cf7 \strokec7 )\cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 2\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 20\cf7 \strokec7 )\cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 3\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 30\cf7 \strokec7 )\cf2 \strokec2   
+\f4\i \cf7 \strokec7 # should evict key 1
+\f2\i0 \cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 1\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf8 \strokec8 -\cf9 \strokec9 1\cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 2\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf9 \strokec9 20\cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 3\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf9 \strokec9 30\cf2 \strokec2 \
+\
+\
+\cf5 \strokec5 def\cf2 \strokec2  
+\f3\b \cf5 \strokec5 test_get_updates_usage_order
+\f2\b0 \cf7 \strokec7 ():\cf2 \strokec2 \
+    cache \cf8 \strokec8 =\cf2 \strokec2  LRUCache\cf7 \strokec7 (\cf9 \strokec9 2\cf7 \strokec7 )\cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 1\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 10\cf7 \strokec7 )\cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 2\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 20\cf7 \strokec7 )\cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 1\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf9 \strokec9 10\cf2 \strokec2   
+\f4\i \cf7 \strokec7 # access key 1
+\f2\i0 \cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 3\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 30\cf7 \strokec7 )\cf2 \strokec2   
+\f4\i \cf7 \strokec7 # evicts key 2, as key 1 was recently used
+\f2\i0 \cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 2\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf8 \strokec8 -\cf9 \strokec9 1\cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 1\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf9 \strokec9 10\cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 3\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf9 \strokec9 30\cf2 \strokec2 \
+\
+\
+\cf5 \strokec5 def\cf2 \strokec2  
+\f3\b \cf5 \strokec5 test_put_updates_usage_order
+\f2\b0 \cf7 \strokec7 ():\cf2 \strokec2 \
+    cache \cf8 \strokec8 =\cf2 \strokec2  LRUCache\cf7 \strokec7 (\cf9 \strokec9 2\cf7 \strokec7 )\cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 1\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 10\cf7 \strokec7 )\cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 2\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 20\cf7 \strokec7 )\cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 1\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 15\cf7 \strokec7 )\cf2 \strokec2   
+\f4\i \cf7 \strokec7 # update key 1 should mark it as recently used
+\f2\i0 \cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 3\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 30\cf7 \strokec7 )\cf2 \strokec2   
+\f4\i \cf7 \strokec7 # evicts key 2
+\f2\i0 \cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 2\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf8 \strokec8 -\cf9 \strokec9 1\cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 1\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf9 \strokec9 15\cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 3\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf9 \strokec9 30\cf2 \strokec2 \
+\
+\
+\cf5 \strokec5 def\cf2 \strokec2  
+\f3\b \cf5 \strokec5 test_eviction_order_on_multiple_accesses_and_updates
+\f2\b0 \cf7 \strokec7 ():\cf2 \strokec2 \
+    cache \cf8 \strokec8 =\cf2 \strokec2  LRUCache\cf7 \strokec7 (\cf9 \strokec9 3\cf7 \strokec7 )\cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 1\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 10\cf7 \strokec7 )\cf2 \strokec2   
+\f4\i \cf7 \strokec7 # cache: 1
+\f2\i0 \cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 2\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 20\cf7 \strokec7 )\cf2 \strokec2   
+\f4\i \cf7 \strokec7 # cache: 1, 2
+\f2\i0 \cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 3\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 30\cf7 \strokec7 )\cf2 \strokec2   
+\f4\i \cf7 \strokec7 # cache: 1, 2, 3
+\f2\i0 \cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 1\cf7 \strokec7 )\cf2 \strokec2       
+\f4\i \cf7 \strokec7 # cache order changes: 2, 3, 1
+\f2\i0 \cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 4\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 40\cf7 \strokec7 )\cf2 \strokec2   
+\f4\i \cf7 \strokec7 # evicts key 2
+\f2\i0 \cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 2\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf8 \strokec8 -\cf9 \strokec9 1\cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 3\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 35\cf7 \strokec7 )\cf2 \strokec2   
+\f4\i \cf7 \strokec7 # update 3
+\f2\i0 \cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 5\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 50\cf7 \strokec7 )\cf2 \strokec2   
+\f4\i \cf7 \strokec7 # evicts key 1
+\f2\i0 \cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 1\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf8 \strokec8 -\cf9 \strokec9 1\cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 3\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf9 \strokec9 35\cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 4\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf9 \strokec9 40\cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 5\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf9 \strokec9 50\cf2 \strokec2 \
+\
+\
+\cf5 \strokec5 def\cf2 \strokec2  
+\f3\b \cf5 \strokec5 test_capacity_one
+\f2\b0 \cf7 \strokec7 ():\cf2 \strokec2 \
+    cache \cf8 \strokec8 =\cf2 \strokec2  LRUCache\cf7 \strokec7 (\cf9 \strokec9 1\cf7 \strokec7 )\cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 1\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 10\cf7 \strokec7 )\cf2 \strokec2   
+\f4\i \cf7 \strokec7 # cache: 1
+\f2\i0 \cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 1\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf9 \strokec9 10\cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 2\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 20\cf7 \strokec7 )\cf2 \strokec2   
+\f4\i \cf7 \strokec7 # evicts 1
+\f2\i0 \cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 1\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf8 \strokec8 -\cf9 \strokec9 1\cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 2\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf9 \strokec9 20\cf2 \strokec2 \
+\
+\
+\cf5 \strokec5 def\cf2 \strokec2  
+\f3\b \cf5 \strokec5 test_deterministic_behavior
+\f2\b0 \cf7 \strokec7 ():\cf2 \strokec2 \
+    cache \cf8 \strokec8 =\cf2 \strokec2  LRUCache\cf7 \strokec7 (\cf9 \strokec9 2\cf7 \strokec7 )\cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 1\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 10\cf7 \strokec7 )\cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 2\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 20\cf7 \strokec7 )\cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 1\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf9 \strokec9 10\cf2 \strokec2   
+\f4\i \cf7 \strokec7 # access 1
+\f2\i0 \cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 3\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 30\cf7 \strokec7 )\cf2 \strokec2           
+\f4\i \cf7 \strokec7 # evicts 2
+\f2\i0 \cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 2\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf8 \strokec8 -\cf9 \strokec9 1\cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 3\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf9 \strokec9 30\cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 1\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf9 \strokec9 10\cf2 \strokec2 \
+\
+    
+\f4\i \cf7 \strokec7 # Repeat same sequence and results
+\f2\i0 \cf2 \strokec2 \
+    cache2 \cf8 \strokec8 =\cf2 \strokec2  LRUCache\cf7 \strokec7 (\cf9 \strokec9 2\cf7 \strokec7 )\cf2 \strokec2 \
+    cache2\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 1\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 10\cf7 \strokec7 )\cf2 \strokec2 \
+    cache2\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 2\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 20\cf7 \strokec7 )\cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache2\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 1\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf9 \strokec9 10\cf2 \strokec2 \
+    cache2\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 3\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 30\cf7 \strokec7 )\cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache2\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 2\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf8 \strokec8 -\cf9 \strokec9 1\cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache2\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 3\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf9 \strokec9 30\cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache2\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 1\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf9 \strokec9 10\cf2 \strokec2 \
+\
+\
+\cf5 \strokec5 def\cf2 \strokec2  
+\f3\b \cf5 \strokec5 test_replacement_of_least_recently_used_key
+\f2\b0 \cf7 \strokec7 ():\cf2 \strokec2 \
+    cache \cf8 \strokec8 =\cf2 \strokec2  LRUCache\cf7 \strokec7 (\cf9 \strokec9 3\cf7 \strokec7 )\cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 1\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 10\cf7 \strokec7 )\cf2 \strokec2   
+\f4\i \cf7 \strokec7 # cache: 1
+\f2\i0 \cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 2\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 20\cf7 \strokec7 )\cf2 \strokec2   
+\f4\i \cf7 \strokec7 # cache: 1, 2
+\f2\i0 \cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 3\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 30\cf7 \strokec7 )\cf2 \strokec2   
+\f4\i \cf7 \strokec7 # cache: 1, 2, 3
+\f2\i0 \cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 2\cf7 \strokec7 )\cf2 \strokec2       
+\f4\i \cf7 \strokec7 # usage order: 1,3,2
+\f2\i0 \cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 3\cf7 \strokec7 )\cf2 \strokec2       
+\f4\i \cf7 \strokec7 # usage order: 1,2,3
+\f2\i0 \cf2 \strokec2 \
+    cache\cf7 \strokec7 .\cf2 \strokec2 put\cf7 \strokec7 (\cf9 \strokec9 4\cf7 \strokec7 ,\cf2 \strokec2  \cf9 \strokec9 40\cf7 \strokec7 )\cf2 \strokec2   
+\f4\i \cf7 \strokec7 # evicts key 1
+\f2\i0 \cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 1\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf8 \strokec8 -\cf9 \strokec9 1\cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 2\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf9 \strokec9 20\cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 3\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf9 \strokec9 30\cf2 \strokec2 \
+    \cf5 \strokec5 assert\cf2 \strokec2  cache\cf7 \strokec7 .\cf2 \strokec2 get\cf7 \strokec7 (\cf9 \strokec9 4\cf7 \strokec7 )\cf2 \strokec2  \cf8 \strokec8 ==\cf2 \strokec2  \cf9 \strokec9 40
+\fs18 \cf2 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+
+\f1\fs32 \cf12 \strokec12 \
+\pard\pardeftab720\sa240\partightenfactor0
+
+\fs24 \cf2 \cb3 \strokec2 SPEC\cb1 \
+\cb3 CODE 
+\f2\fs18 \cb6 1
+\f1\fs24 \cb1 \
+\cb3 QA PASSED\cb1 \
+}

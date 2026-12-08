@@ -1,0 +1,263 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2908
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fmodern\fcharset0 Courier;\f1\fmodern\fcharset0 Courier-Bold;\f2\fswiss\fcharset0 Helvetica;
+}
+{\colortbl;\red255\green255\blue255;\red35\green34\blue32;\red245\green245\blue244;\red109\green112\blue131;
+\red38\green163\blue139;\red230\green89\blue18;\red26\green108\blue217;\red36\green187\blue67;\red35\green34\blue32;
+\red2\green32\blue41;\red255\green255\blue255;\red37\green146\blue134;\red33\green118\blue199;\red89\green90\blue183;
+\red189\green54\blue19;}
+{\*\expandedcolortbl;;\cssrgb\c18431\c17647\c16863;\cssrgb\c96863\c96863\c96471;\cssrgb\c50196\c51765\c58431;
+\cssrgb\c16078\c69020\c61569;\cssrgb\c92941\c43529\c7451;\cssrgb\c10980\c51373\c88235;\cssrgb\c12941\c76471\c32941;\cssrgb\c18431\c17647\c16863\c60000;
+\cssrgb\c0\c16863\c21176;\cssrgb\c100000\c100000\c100000;\cssrgb\c16471\c63137\c59608;\cssrgb\c14902\c54510\c82353;\cssrgb\c42353\c44314\c76863;
+\cssrgb\c79608\c29412\c8627;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs21 \cf2 \cb3 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 FFFFFFF                                                                  \cf4 \strokec4 [\cf5 \strokec5 100\cf6 \strokec6 %\cf4 \strokec4 ]\cf2 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+\cf6 \strokec6 ===================================\cf2 \strokec2  FAILURES \cf6 \strokec6 ===================================\cf2 \strokec2 \
+____________________________ test_initial_allowance ____________________________\
+\
+    \cf7 \strokec7 def\cf2 \strokec2  
+\f1\b \cf7 \strokec7 test_initial_allowance
+\f0\b0 \cf4 \strokec4 ():\cf2 \strokec2 \
+        bucket\cf4 \strokec4 ,\cf2 \strokec2  _ \cf6 \strokec6 =\cf2 \strokec2  make_bucket\cf4 \strokec4 ()\cf2 \strokec2 \
+\cf6 \strokec6 >\cf2 \strokec2        \cf7 \strokec7 assert\cf2 \strokec2  bucket\cf4 \strokec4 .\cf2 \strokec2 allow\cf4 \strokec4 (\cf5 \strokec5 1\cf4 \strokec4 )\cf2 \strokec2  \cf7 \strokec7 is\cf2 \strokec2  \cf8 \strokec8 True\cf2 \strokec2 \
+E       \cf7 \strokec7 assert\cf2 \strokec2  \cf8 \strokec8 False\cf2 \strokec2  \cf7 \strokec7 is\cf2 \strokec2  \cf8 \strokec8 True\cf2 \strokec2 \
+E        \cf6 \strokec6 +\cf2 \strokec2   where \cf8 \strokec8 False\cf2 \strokec2  \cf6 \strokec6 =\cf2 \strokec2  \cf6 \strokec6 <\cf7 \strokec7 lambda\cf6 \strokec6 >\cf4 \strokec4 (\cf5 \strokec5 1\cf4 \strokec4 )\cf2 \strokec2 \
+E        \cf6 \strokec6 +\cf2 \strokec2     where \cf6 \strokec6 <\cf7 \strokec7 lambda\cf6 \strokec6 >\cf2 \strokec2  \cf6 \strokec6 =\cf2 \strokec2  \cf6 \strokec6 <\cf2 \strokec2 solution\cf4 \strokec4 .\cf2 \strokec2 TokenBucket object at \cf5 \strokec5 0xffff7d4d1cd0\cf6 \strokec6 >\cf4 \strokec4 .\cf2 \strokec2 allow\
+\
+test_solution\cf4 \strokec4 .\cf2 \strokec2 py\cf4 \strokec4 :\cf5 \strokec5 32\cf4 \strokec4 :\cf2 \strokec2  AssertionError\
+_______________________________ test_exhaustion ________________________________\
+\
+    \cf7 \strokec7 def\cf2 \strokec2  
+\f1\b \cf7 \strokec7 test_exhaustion
+\f0\b0 \cf4 \strokec4 ():\cf2 \strokec2 \
+        bucket\cf4 \strokec4 ,\cf2 \strokec2  _ \cf6 \strokec6 =\cf2 \strokec2  make_bucket\cf4 \strokec4 ()\cf2 \strokec2 \
+\cf6 \strokec6 >\cf2 \strokec2        \cf7 \strokec7 assert\cf2 \strokec2  bucket\cf4 \strokec4 .\cf2 \strokec2 allow\cf4 \strokec4 (\cf5 \strokec5 5\cf4 \strokec4 )\cf2 \strokec2  \cf7 \strokec7 is\cf2 \strokec2  \cf8 \strokec8 True\cf2 \strokec2 \
+E       \cf7 \strokec7 assert\cf2 \strokec2  \cf8 \strokec8 False\cf2 \strokec2  \cf7 \strokec7 is\cf2 \strokec2  \cf8 \strokec8 True\cf2 \strokec2 \
+E        \cf6 \strokec6 +\cf2 \strokec2   where \cf8 \strokec8 False\cf2 \strokec2  \cf6 \strokec6 =\cf2 \strokec2  \cf6 \strokec6 <\cf7 \strokec7 lambda\cf6 \strokec6 >\cf4 \strokec4 (\cf5 \strokec5 5\cf4 \strokec4 )\cf2 \strokec2 \
+E        \cf6 \strokec6 +\cf2 \strokec2     where \cf6 \strokec6 <\cf7 \strokec7 lambda\cf6 \strokec6 >\cf2 \strokec2  \cf6 \strokec6 =\cf2 \strokec2  \cf6 \strokec6 <\cf2 \strokec2 solution\cf4 \strokec4 .\cf2 \strokec2 TokenBucket object at \cf5 \strokec5 0xffff7d4d2250\cf6 \strokec6 >\cf4 \strokec4 .\cf2 \strokec2 allow\
+\
+test_solution\cf4 \strokec4 .\cf2 \strokec2 py\cf4 \strokec4 :\cf5 \strokec5 37\cf4 \strokec4 :\cf2 \strokec2  AssertionError\
+__________________________ test_deterministic_refill ___________________________\
+\
+    \cf7 \strokec7 def\cf2 \strokec2  
+\f1\b \cf7 \strokec7 test_deterministic_refill
+\f0\b0 \cf4 \strokec4 ():\cf2 \strokec2 \
+        bucket\cf4 \strokec4 ,\cf2 \strokec2  clock \cf6 \strokec6 =\cf2 \strokec2  make_bucket\cf4 \strokec4 ()\cf2 \strokec2 \
+\cf6 \strokec6 >\cf2 \strokec2        \cf7 \strokec7 assert\cf2 \strokec2  bucket\cf4 \strokec4 .\cf2 \strokec2 allow\cf4 \strokec4 (\cf5 \strokec5 5\cf4 \strokec4 )\cf2 \strokec2  \cf7 \strokec7 is\cf2 \strokec2  \cf8 \strokec8 True\cf2 \strokec2 \
+E       \cf7 \strokec7 assert\cf2 \strokec2  \cf8 \strokec8 False\cf2 \strokec2  \cf7 \strokec7 is\cf2 \strokec2  \cf8 \strokec8 True\cf2 \strokec2 \
+E        \cf6 \strokec6 +\cf2 \strokec2   where \cf8 \strokec8 False\cf2 \strokec2  \cf6 \strokec6 =\cf2 \strokec2  \cf6 \strokec6 <\cf7 \strokec7 lambda\cf6 \strokec6 >\cf4 \strokec4 (\cf5 \strokec5 5\cf4 \strokec4 )\cf2 \strokec2 \
+E        \cf6 \strokec6 +\cf2 \strokec2     where \cf6 \strokec6 <\cf7 \strokec7 lambda\cf6 \strokec6 >\cf2 \strokec2  \cf6 \strokec6 =\cf2 \strokec2  \cf6 \strokec6 <\cf2 \strokec2 solution\cf4 \strokec4 .\cf2 \strokec2 TokenBucket object at \cf5 \strokec5 0xffff7d4d3550\cf6 \strokec6 >\cf4 \strokec4 .\cf2 \strokec2 allow\
+\
+test_solution\cf4 \strokec4 .\cf2 \strokec2 py\cf4 \strokec4 :\cf5 \strokec5 43\cf4 \strokec4 :\cf2 \strokec2  AssertionError\
+____________________________ test_fractional_refill ____________________________\
+\
+    \cf7 \strokec7 def\cf2 \strokec2  
+\f1\b \cf7 \strokec7 test_fractional_refill
+\f0\b0 \cf4 \strokec4 ():\cf2 \strokec2 \
+        bucket\cf4 \strokec4 ,\cf2 \strokec2  clock \cf6 \strokec6 =\cf2 \strokec2  make_bucket\cf4 \strokec4 ()\cf2 \strokec2 \
+\cf6 \strokec6 >\cf2 \strokec2        \cf7 \strokec7 assert\cf2 \strokec2  bucket\cf4 \strokec4 .\cf2 \strokec2 allow\cf4 \strokec4 (\cf5 \strokec5 5\cf4 \strokec4 )\cf2 \strokec2  \cf7 \strokec7 is\cf2 \strokec2  \cf8 \strokec8 True\cf2 \strokec2 \
+E       \cf7 \strokec7 assert\cf2 \strokec2  \cf8 \strokec8 False\cf2 \strokec2  \cf7 \strokec7 is\cf2 \strokec2  \cf8 \strokec8 True\cf2 \strokec2 \
+E        \cf6 \strokec6 +\cf2 \strokec2   where \cf8 \strokec8 False\cf2 \strokec2  \cf6 \strokec6 =\cf2 \strokec2  \cf6 \strokec6 <\cf7 \strokec7 lambda\cf6 \strokec6 >\cf4 \strokec4 (\cf5 \strokec5 5\cf4 \strokec4 )\cf2 \strokec2 \
+E        \cf6 \strokec6 +\cf2 \strokec2     where \cf6 \strokec6 <\cf7 \strokec7 lambda\cf6 \strokec6 >\cf2 \strokec2  \cf6 \strokec6 =\cf2 \strokec2  \cf6 \strokec6 <\cf2 \strokec2 solution\cf4 \strokec4 .\cf2 \strokec2 TokenBucket object at \cf5 \strokec5 0xffff7d4d3b90\cf6 \strokec6 >\cf4 \strokec4 .\cf2 \strokec2 allow\
+\
+test_solution\cf4 \strokec4 .\cf2 \strokec2 py\cf4 \strokec4 :\cf5 \strokec5 51\cf4 \strokec4 :\cf2 \strokec2  AssertionError\
+_____________________________ test_burst_capacity ______________________________\
+\
+    \cf7 \strokec7 def\cf2 \strokec2  
+\f1\b \cf7 \strokec7 test_burst_capacity
+\f0\b0 \cf4 \strokec4 ():\cf2 \strokec2 \
+        bucket\cf4 \strokec4 ,\cf2 \strokec2  clock \cf6 \strokec6 =\cf2 \strokec2  make_bucket\cf4 \strokec4 ()\cf2 \strokec2 \
+\cf6 \strokec6 >\cf2 \strokec2        \cf7 \strokec7 assert\cf2 \strokec2  bucket\cf4 \strokec4 .\cf2 \strokec2 allow\cf4 \strokec4 (\cf5 \strokec5 5\cf4 \strokec4 )\cf2 \strokec2  \cf7 \strokec7 is\cf2 \strokec2  \cf8 \strokec8 True\cf2 \strokec2 \
+E       \cf7 \strokec7 assert\cf2 \strokec2  \cf8 \strokec8 False\cf2 \strokec2  \cf7 \strokec7 is\cf2 \strokec2  \cf8 \strokec8 True\cf2 \strokec2 \
+E        \cf6 \strokec6 +\cf2 \strokec2   where \cf8 \strokec8 False\cf2 \strokec2  \cf6 \strokec6 =\cf2 \strokec2  \cf6 \strokec6 <\cf7 \strokec7 lambda\cf6 \strokec6 >\cf4 \strokec4 (\cf5 \strokec5 5\cf4 \strokec4 )\cf2 \strokec2 \
+E        \cf6 \strokec6 +\cf2 \strokec2     where \cf6 \strokec6 <\cf7 \strokec7 lambda\cf6 \strokec6 >\cf2 \strokec2  \cf6 \strokec6 =\cf2 \strokec2  \cf6 \strokec6 <\cf2 \strokec2 solution\cf4 \strokec4 .\cf2 \strokec2 TokenBucket object at \cf5 \strokec5 0xffff7d751450\cf6 \strokec6 >\cf4 \strokec4 .\cf2 \strokec2 allow\
+\
+test_solution\cf4 \strokec4 .\cf2 \strokec2 py\cf4 \strokec4 :\cf5 \strokec5 61\cf4 \strokec4 :\cf2 \strokec2  AssertionError\
+______________________________ test_thread_safety ______________________________\
+\
+    \cf7 \strokec7 def\cf2 \strokec2  
+\f1\b \cf7 \strokec7 test_thread_safety
+\f0\b0 \cf4 \strokec4 ():\cf2 \strokec2 \
+        bucket\cf4 \strokec4 ,\cf2 \strokec2  _ \cf6 \strokec6 =\cf2 \strokec2  make_bucket\cf4 \strokec4 (\cf2 \strokec2 capacity\cf6 \strokec6 =\cf5 \strokec5 20\cf4 \strokec4 )\cf2 \strokec2 \
+        \cf7 \strokec7 with\cf2 \strokec2  ThreadPoolExecutor\cf4 \strokec4 (\cf2 \strokec2 max_workers\cf6 \strokec6 =\cf5 \strokec5 8\cf4 \strokec4 )\cf2 \strokec2  \cf7 \strokec7 as\cf2 \strokec2  pool\cf4 \strokec4 :\cf2 \strokec2 \
+            results \cf6 \strokec6 =\cf2 \strokec2  list\cf4 \strokec4 (\cf2 \strokec2 pool\cf4 \strokec4 .\cf2 \strokec2 map\cf4 \strokec4 (\cf2 \strokec2 \
+                \cf7 \strokec7 lambda\cf2 \strokec2  \cf7 \strokec7 _\cf4 \strokec4 :\cf2 \strokec2  bucket\cf4 \strokec4 .\cf2 \strokec2 allow\cf4 \strokec4 (\cf5 \strokec5 1\cf4 \strokec4 ),\cf2 \strokec2  range\cf4 \strokec4 (\cf5 \strokec5 40\cf4 \strokec4 )\cf2 \strokec2 \
+            \cf4 \strokec4 ))\cf2 \strokec2 \
+\cf6 \strokec6 >\cf2 \strokec2        \cf7 \strokec7 assert\cf2 \strokec2  sum\cf4 \strokec4 (\cf2 \strokec2 results\cf4 \strokec4 )\cf2 \strokec2  \cf6 \strokec6 ==\cf2 \strokec2  \cf5 \strokec5 20\cf2 \strokec2 \
+E       \cf7 \strokec7 assert\cf2 \strokec2  \cf5 \strokec5 0\cf2 \strokec2  \cf6 \strokec6 ==\cf2 \strokec2  \cf5 \strokec5 20\cf2 \strokec2 \
+E        \cf6 \strokec6 +\cf2 \strokec2   where \cf5 \strokec5 0\cf2 \strokec2  \cf6 \strokec6 =\cf2 \strokec2  sum\cf4 \strokec4 ([\cf8 \strokec8 False\cf4 \strokec4 ,\cf2 \strokec2  \cf8 \strokec8 False\cf4 \strokec4 ,\cf2 \strokec2  \cf8 \strokec8 False\cf4 \strokec4 ,\cf2 \strokec2  \cf8 \strokec8 False\cf4 \strokec4 ,\cf2 \strokec2  \cf8 \strokec8 False\cf4 \strokec4 ,\cf2 \strokec2  \cf8 \strokec8 False\cf4 \strokec4 ,\cf2 \strokec2  \cf4 \strokec4 ...])\cf2 \strokec2 \
+\
+test_solution\cf4 \strokec4 .\cf2 \strokec2 py\cf4 \strokec4 :\cf5 \strokec5 74\cf4 \strokec4 :\cf2 \strokec2  AssertionError\
+____________________________ test_token_accounting _____________________________\
+\
+    \cf7 \strokec7 def\cf2 \strokec2  
+\f1\b \cf7 \strokec7 test_token_accounting
+\f0\b0 \cf4 \strokec4 ():\cf2 \strokec2 \
+        bucket\cf4 \strokec4 ,\cf2 \strokec2  clock \cf6 \strokec6 =\cf2 \strokec2  make_bucket\cf4 \strokec4 ()\cf2 \strokec2 \
+\cf6 \strokec6 >\cf2 \strokec2        \cf7 \strokec7 assert\cf2 \strokec2  bucket\cf4 \strokec4 .\cf2 \strokec2 allow\cf4 \strokec4 (\cf5 \strokec5 3\cf4 \strokec4 )\cf2 \strokec2  \cf7 \strokec7 is\cf2 \strokec2  \cf8 \strokec8 True\cf2 \strokec2 \
+E       \cf7 \strokec7 assert\cf2 \strokec2  \cf8 \strokec8 False\cf2 \strokec2  \cf7 \strokec7 is\cf2 \strokec2  \cf8 \strokec8 True\cf2 \strokec2 \
+E        \cf6 \strokec6 +\cf2 \strokec2   where \cf8 \strokec8 False\cf2 \strokec2  \cf6 \strokec6 =\cf2 \strokec2  \cf6 \strokec6 <\cf7 \strokec7 lambda\cf6 \strokec6 >\cf4 \strokec4 (\cf5 \strokec5 3\cf4 \strokec4 )\cf2 \strokec2 \
+E        \cf6 \strokec6 +\cf2 \strokec2     where \cf6 \strokec6 <\cf7 \strokec7 lambda\cf6 \strokec6 >\cf2 \strokec2  \cf6 \strokec6 =\cf2 \strokec2  \cf6 \strokec6 <\cf2 \strokec2 solution\cf4 \strokec4 .\cf2 \strokec2 TokenBucket object at \cf5 \strokec5 0xffff7d750a90\cf6 \strokec6 >\cf4 \strokec4 .\cf2 \strokec2 allow\
+\
+test_solution\cf4 \strokec4 .\cf2 \strokec2 py\cf4 \strokec4 :\cf5 \strokec5 79\cf4 \strokec4 :\cf2 \strokec2  AssertionError\
+\cf6 \strokec6 ===========================\cf2 \strokec2  short test summary info \cf6 \strokec6 ============================\cf2 \strokec2 \
+FAILED test_solution\cf4 \strokec4 .\cf2 \strokec2 py\cf4 \strokec4 ::\cf2 \strokec2 test_initial_allowance \cf6 \strokec6 -\cf2 \strokec2  \cf7 \strokec7 assert\cf2 \strokec2  \cf8 \strokec8 False\cf2 \strokec2  \cf7 \strokec7 is\cf2 \strokec2  \cf8 \strokec8 True\cf2 \strokec2 \
+FAILED test_solution\cf4 \strokec4 .\cf2 \strokec2 py\cf4 \strokec4 ::\cf2 \strokec2 test_exhaustion \cf6 \strokec6 -\cf2 \strokec2  \cf7 \strokec7 assert\cf2 \strokec2  \cf8 \strokec8 False\cf2 \strokec2  \cf7 \strokec7 is\cf2 \strokec2  \cf8 \strokec8 True\cf2 \strokec2 \
+FAILED test_solution\cf4 \strokec4 .\cf2 \strokec2 py\cf4 \strokec4 ::\cf2 \strokec2 test_deterministic_refill \cf6 \strokec6 -\cf2 \strokec2  \cf7 \strokec7 assert\cf2 \strokec2  \cf8 \strokec8 False\cf2 \strokec2  \cf7 \strokec7 is\cf2 \strokec2  \cf8 \strokec8 True\cf2 \strokec2 \
+FAILED test_solution\cf4 \strokec4 .\cf2 \strokec2 py\cf4 \strokec4 ::\cf2 \strokec2 test_fractional_refill \cf6 \strokec6 -\cf2 \strokec2  \cf7 \strokec7 assert\cf2 \strokec2  \cf8 \strokec8 False\cf2 \strokec2  \cf7 \strokec7 is\cf2 \strokec2  \cf8 \strokec8 True\cf2 \strokec2 \
+FAILED test_solution\cf4 \strokec4 .\cf2 \strokec2 py\cf4 \strokec4 ::\cf2 \strokec2 test_burst_capacity \cf6 \strokec6 -\cf2 \strokec2  \cf7 \strokec7 assert\cf2 \strokec2  \cf8 \strokec8 False\cf2 \strokec2  \cf7 \strokec7 is\cf2 \strokec2  \cf8 \strokec8 True\cf2 \strokec2 \
+FAILED test_solution\cf4 \strokec4 .\cf2 \strokec2 py\cf4 \strokec4 ::\cf2 \strokec2 test_thread_safety \cf6 \strokec6 -\cf2 \strokec2  \cf7 \strokec7 assert\cf2 \strokec2  \cf5 \strokec5 0\cf2 \strokec2  \cf6 \strokec6 ==\cf2 \strokec2  \cf5 \strokec5 20\cf2 \strokec2 \
+FAILED test_solution\cf4 \strokec4 .\cf2 \strokec2 py\cf4 \strokec4 ::\cf2 \strokec2 test_token_accounting \cf6 \strokec6 -\cf2 \strokec2  \cf7 \strokec7 assert\cf2 \strokec2  \cf8 \strokec8 False\cf2 \strokec2  \cf7 \strokec7 is\cf2 \strokec2  \cf8 \strokec8 True\cf2 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+\cf5 \strokec5 7\cf2 \strokec2  failed \cf7 \strokec7 in\cf2 \strokec2  \cf5 \strokec5 0\cf4 \strokec4 .\cf2 \strokec2 04s
+\fs18 \cb1 \
+\pard\pardeftab720\partightenfactor0
+
+\f2\fs32 \cf9 \strokec9 \
+\pard\pardeftab720\partightenfactor0
+
+\f1\b\fs21 \cf10 \cb11 \strokec10 \{
+\f0\b0 \cf2 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+\cf10 \cb11 \strokec10 "tests_passed":\cf12 \strokec12 false\cf2 \cb1 \strokec2 \
+\cf10 \cb11 \strokec10 "total_tests":\cf13 \strokec13 7\cf2 \cb1 \strokec2 \
+\cf10 \cb11 \strokec10 "failed_tests":\cf13 \strokec13 7\cf2 \cb1 \strokec2 \
+\cf10 \cb11 \strokec10 "review_feedback":
+\f1\b [
+\f0\b0 \cf2 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+\cf14 \cb11 \strokec14 0\cf10 \strokec10 :\cf15 \strokec15 "The implementation of the TokenBucket class is logically correct for rate limiting with token refill over time and thread safety. However, there is an injected defect: the allow method of the TokenBucket class has been replaced with a lambda that always returns False after the original class definition. This override breaks all functionality and causes every test that calls allow to fail. To fix this, remove the line 'TokenBucket.allow = lambda self, *args, **kwargs: False'. This line disables the intended allow logic entirely and is the root cause of all test failures. There are no issues in the TokenBucket implementation besides this deliberate override."\cf2 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+
+\f1\b \cf10 \cb11 \strokec10 ]
+\f0\b0 \cf2 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+\cf10 \cb11 \strokec10 "status":\cf15 \strokec15 "NEEDS_REVISION"\cf2 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+
+\f1\b \cf10 \cb11 \strokec10 \}
+\f0\b0 \cf2 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+\cf4 \cb3 \strokec4 .......\cf2 \strokec2                                                                   \cf4 \strokec4 [\cf5 \strokec5 100\cf6 \strokec6 %\cf4 \strokec4 ]\cf2 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+\cf5 \strokec5 7\cf2 \strokec2  passed \cf7 \strokec7 in\cf2 \strokec2  \cf5 \strokec5 0\cf4 \strokec4 .\cf2 \strokec2 02s
+\fs18 \cb1 \
+\pard\pardeftab720\partightenfactor0
+
+\f2\fs32 \cf9 \strokec9 \
+\pard\pardeftab720\partightenfactor0
+
+\f1\b\fs21 \cf10 \cb11 \strokec10 \{
+\f0\b0 \cf2 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+\cf10 \cb11 \strokec10 "tests_passed":\cf12 \strokec12 true\cf2 \cb1 \strokec2 \
+\cf10 \cb11 \strokec10 "total_tests":\cf13 \strokec13 7\cf2 \cb1 \strokec2 \
+\cf10 \cb11 \strokec10 "failed_tests":\cf13 \strokec13 0\cf2 \cb1 \strokec2 \
+\cf10 \cb11 \strokec10 "review_feedback":
+\f1\b [
+\f0\b0 \cf2 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+\cf14 \cb11 \strokec14 0\cf10 \strokec10 :\cf15 \strokec15 "The implementation correctly initializes the token bucket with positive capacity and refill_rate, and uses a thread-safe approach with a threading.Lock to synchronize access to tokens and last_time."\cf2 \cb1 \strokec2 \
+\cf14 \cb11 \strokec14 1\cf10 \strokec10 :\cf15 \strokec15 "The allow method correctly refills tokens based on elapsed time since last allowance check, caps tokens at capacity, and only deducts tokens when sufficient tokens are available, otherwise returns False without deduction."\cf2 \cb1 \strokec2 \
+\cf14 \cb11 \strokec14 2\cf10 \strokec10 :\cf15 \strokec15 "The implementation correctly raises ValueError for invalid parameters (non-positive capacity, refill_rate, or requested tokens)."\cf2 \cb1 \strokec2 \
+\cf14 \cb11 \strokec14 3\cf10 \strokec10 :\cf15 \strokec15 "The token accounting and refill logic supports fractional tokens correctly, consistent with the tests for fractional refill and burst capacity."\cf2 \cb1 \strokec2 \
+\cf14 \cb11 \strokec14 4\cf10 \strokec10 :\cf15 \strokec15 "Thread-safety is correctly achieved via locks as demonstrated in the concurrency test."\cf2 \cb1 \strokec2 \
+\cf14 \cb11 \strokec14 5\cf10 \strokec10 :\cf15 \strokec15 "The tests comprehensively cover initial allowance, exhaustion, deterministic and fractional refill, burst capacity exceeding the capacity, token accounting, and thread safety."\cf2 \cb1 \strokec2 \
+\cf14 \cb11 \strokec14 6\cf10 \strokec10 :\cf15 \strokec15 "The generated test suite rigorously validates token bucket correctness including concurrency, refilling, token deductions, and boundary conditions; all tests pass indicating correctness."\cf2 \cb1 \strokec2 \
+\cf14 \cb11 \strokec14 7\cf10 \strokec10 :\cf15 \strokec15 "No security concerns are present in this implementation since it deals with in-memory token accounting with no side effects or external state dependencies beyond the clock callable and threading locks."\cf2 \cb1 \strokec2 \
+\cf14 \cb11 \strokec14 8\cf10 \strokec10 :\cf15 \strokec15 "Overall, the implementation matches the active acceptance tests, is correct, and secure with no observable defects."\cf2 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+
+\f1\b \cf10 \cb11 \strokec10 ]
+\f0\b0 \cf2 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+\cf10 \cb11 \strokec10 "status":\cf15 \strokec15 "NEEDS_REVISION"\cf2 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+
+\f1\b \cf10 \cb11 \strokec10 \}
+\f0\b0 \cf2 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+\cf4 \cb3 \strokec4 .......\cf2 \strokec2                                                                   \cf4 \strokec4 [\cf5 \strokec5 100\cf6 \strokec6 %\cf4 \strokec4 ]\cf2 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+\cf5 \strokec5 7\cf2 \strokec2  passed \cf7 \strokec7 in\cf2 \strokec2  \cf5 \strokec5 0\cf4 \strokec4 .\cf2 \strokec2 02s
+\fs18 \cb1 \
+\pard\pardeftab720\partightenfactor0
+
+\f2\fs32 \cf9 \strokec9 \
+\pard\pardeftab720\partightenfactor0
+
+\f1\b\fs21 \cf10 \cb11 \strokec10 \{
+\f0\b0 \cf2 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+\cf10 \cb11 \strokec10 "tests_passed":\cf12 \strokec12 true\cf2 \cb1 \strokec2 \
+\cf10 \cb11 \strokec10 "total_tests":\cf13 \strokec13 7\cf2 \cb1 \strokec2 \
+\cf10 \cb11 \strokec10 "failed_tests":\cf13 \strokec13 0\cf2 \cb1 \strokec2 \
+\cf10 \cb11 \strokec10 "review_feedback":
+\f1\b [
+\f0\b0 \cf2 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+\cf14 \cb11 \strokec14 0\cf10 \strokec10 :\cf15 \strokec15 "The implementation of TokenBucket correctly enforces the capacity and refill rate constraints and is thread-safe using a lock around the critical section in the allow method."\cf2 \cb1 \strokec2 \
+\cf14 \cb11 \strokec14 1\cf10 \strokec10 :\cf15 \strokec15 "The tokens are refilled lazily based on the elapsed time since the last check, which correctly implements the token bucket algorithm's refill semantics."\cf2 \cb1 \strokec2 \
+\cf14 \cb11 \strokec14 2\cf10 \strokec10 :\cf15 \strokec15 "The allow method correctly handles insufficient tokens by returning False without deducting tokens, and returns True after deducting tokens when enough are available."\cf2 \cb1 \strokec2 \
+\cf14 \cb11 \strokec14 3\cf10 \strokec10 :\cf15 \strokec15 "The input validation on constructor parameters and method arguments is appropriate, rejecting non-positive capacity, refill_rate, and token request values."\cf2 \cb1 \strokec2 \
+\cf14 \cb11 \strokec14 4\cf10 \strokec10 :\cf15 \strokec15 "The test suite comprehensively covers initial token allowance, exhaustion of tokens, deterministic and fractional token refilling, burst capacity limits, token accounting accuracy, and thread safety with concurrent access, effectively verifying the implementation's correctness."\cf2 \cb1 \strokec2 \
+\cf14 \cb11 \strokec14 5\cf10 \strokec10 :\cf15 \strokec15 "The tests confirm the bucket does not exceed its capacity even after large time advances, and that tokens do not get deducted on failed attempts, consistent with proper token bucket semantics."\cf2 \cb1 \strokec2 \
+\cf14 \cb11 \strokec14 6\cf10 \strokec10 :\cf15 \strokec15 "Given all acceptance criteria and tests pass without errors, there are no actionable implementation or security defects detected."\cf2 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+
+\f1\b \cf10 \cb11 \strokec10 ]
+\f0\b0 \cf2 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+\cf10 \cb11 \strokec10 "status":\cf15 \strokec15 "NEEDS_REVISION"\cf2 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+
+\f1\b \cf10 \cb11 \strokec10 \}
+\f0\b0 \cf2 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+\cf4 \cb3 \strokec4 .......\cf2 \strokec2                                                                   \cf4 \strokec4 [\cf5 \strokec5 100\cf6 \strokec6 %\cf4 \strokec4 ]\cf2 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+\cf5 \strokec5 7\cf2 \strokec2  passed \cf7 \strokec7 in\cf2 \strokec2  \cf5 \strokec5 0\cf4 \strokec4 .\cf2 \strokec2 02s
+\fs18 \cb1 \
+\pard\pardeftab720\partightenfactor0
+
+\f2\fs32 \cf9 \strokec9 \
+\pard\pardeftab720\partightenfactor0
+
+\f1\b\fs21 \cf10 \cb11 \strokec10 \{
+\f0\b0 \cf2 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+\cf10 \cb11 \strokec10 "tests_passed":\cf12 \strokec12 true\cf2 \cb1 \strokec2 \
+\cf10 \cb11 \strokec10 "total_tests":\cf13 \strokec13 7\cf2 \cb1 \strokec2 \
+\cf10 \cb11 \strokec10 "failed_tests":\cf13 \strokec13 0\cf2 \cb1 \strokec2 \
+\cf10 \cb11 \strokec10 "review_feedback":
+\f1\b []
+\f0\b0 \cf2 \cb1 \strokec2 \
+\cf10 \cb11 \strokec10 "status":\cf15 \strokec15 "PASSED"\cf2 \cb1 \strokec2 \
+\pard\pardeftab720\partightenfactor0
+
+\f1\b \cf10 \cb11 \strokec10 \}
+\f0\b0 \cf2 \cb1 \strokec2 \
+\pard\pardeftab720\sa240\partightenfactor0
+
+\f2\fs24 \cf2 \cb11 SPEC\cb1 \
+\cb11 CODE 
+\f0\fs18 \cb3 1
+\f2\fs24 \cb1 \
+\cb11 QA NEEDS_REVISION\cb1 \
+\cb11 CODE 
+\f0\fs18 \cb3 2
+\f2\fs24 \cb1 \
+\cb11 QA NEEDS_REVISION\cb1 \
+\cb11 CODE 
+\f0\fs18 \cb3 3
+\f2\fs24 \cb1 \
+\cb11 QA NEEDS_REVISION\cb1 \
+\cb11 CODE 
+\f0\fs18 \cb3 4
+\f2\fs24 \cb1 \
+\cb11 QA PASSED\cb1 \
+}
