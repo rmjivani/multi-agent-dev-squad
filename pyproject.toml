@@ -1,0 +1,7 @@
+[project]
+name = "multi-agent-dev-squad"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["openai", "pydantic>=2", "streamlit", "python-dotenv", "pytest"]
+[tool.pytest.ini_options]
+pythonpath = ["."]

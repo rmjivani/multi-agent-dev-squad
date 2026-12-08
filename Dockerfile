@@ -1,0 +1,3 @@
+FROM python:3.11-slim
+RUN pip install --no-cache-dir pytest
+ENV PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1

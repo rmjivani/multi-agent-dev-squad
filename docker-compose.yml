@@ -1,0 +1,7 @@
+services:
+  sandbox:
+    build: .
+    image: devsquad-sandbox
+    network_mode: none
+    read_only: true
+    command: ["python", "--version"]
